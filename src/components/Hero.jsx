@@ -8,140 +8,91 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 
-// Exactly 4 columns with asymmetric heights and curated photos
-// Each column is explicitly separated into UPPER and LOWER tiles for the horizontal split
-const fourColumns = [
+// 4 Columns, each having exactly 1 TOP tile and 1 BOTTOM tile (total 8 cards)
+// Creates the exact horizontal split from hero-load-animation.framer.website:
+// - Top cards move UP to the top edge
+// - Bottom cards move DOWN to the bottom edge
+// - Center remains completely pristine and unobstructed for the headline and CTA
+const columnsData = [
   // Column 1 (Left Outer)
   {
     colIdx: 0,
-    offsetClass: 'pt-0 lg:-mt-10',
-    upper: [
-      {
-        src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
-        alt: 'Drum solo performance',
-        aspect: 'aspect-[4/5]',
-        splitY: -150,
-        entranceDirection: { y: 40, x: -20 },
-        staggerIndex: 0,
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
-        alt: 'Acoustic guitar rehearsal',
-        aspect: 'aspect-[4/3]',
-        splitY: -120,
-        entranceDirection: { y: 30, x: -10 },
-        staggerIndex: 4,
-      },
-    ],
-    lower: [
-      {
-        src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=600&q=80',
-        alt: 'Student grand piano',
-        aspect: 'aspect-[1/1]',
-        splitY: 140,
-        entranceDirection: { y: 50, x: -15 },
-        staggerIndex: 8,
-      },
-    ],
+    top: {
+      src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+      alt: 'Live drum solo performance',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: -50, x: -30 },
+      splitY: -260,
+      staggerIndex: 0,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+      alt: 'Acoustic concert lighting',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: 50, x: -30 },
+      splitY: 260,
+      staggerIndex: 4,
+    },
   },
   // Column 2 (Left Inner)
   {
     colIdx: 1,
-    offsetClass: 'pt-10 lg:pt-14',
-    upper: [
-      {
-        src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
-        alt: 'Contemporary dance stage',
-        aspect: 'aspect-[3/4]',
-        splitY: -160,
-        entranceDirection: { y: -30, x: -10 },
-        staggerIndex: 1,
-      },
-    ],
-    lower: [
-      {
-        src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80',
-        alt: 'Soundboard audio production',
-        aspect: 'aspect-[4/3]',
-        splitY: 130,
-        entranceDirection: { y: 40, x: -5 },
-        staggerIndex: 5,
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80',
-        alt: 'Annual student recital',
-        aspect: 'aspect-[16/10]',
-        splitY: 160,
-        entranceDirection: { y: 60, x: 0 },
-        staggerIndex: 9,
-      },
-    ],
+    top: {
+      src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80',
+      alt: 'Contemporary dance stage',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: -60, x: -10 },
+      splitY: -280,
+      staggerIndex: 1,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=800&q=80',
+      alt: 'Grand piano practice',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: 60, x: -10 },
+      splitY: 280,
+      staggerIndex: 5,
+    },
   },
   // Column 3 (Right Inner)
   {
     colIdx: 2,
-    offsetClass: 'pt-4 lg:-mt-6',
-    upper: [
-      {
-        src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=600&q=80',
-        alt: 'Band live performance',
-        aspect: 'aspect-[16/10]',
-        splitY: -160,
-        entranceDirection: { y: -40, x: 10 },
-        staggerIndex: 2,
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
-        alt: 'Guitar strings close-up',
-        aspect: 'aspect-[3/4]',
-        splitY: -125,
-        entranceDirection: { y: 30, x: 15 },
-        staggerIndex: 6,
-      },
-    ],
-    lower: [
-      {
-        src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
-        alt: 'Teacher student coaching',
-        aspect: 'aspect-[4/5]',
-        splitY: 150,
-        entranceDirection: { y: 50, x: 10 },
-        staggerIndex: 10,
-      },
-    ],
+    top: {
+      src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80',
+      alt: 'Band live sound stage',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: -60, x: 10 },
+      splitY: -280,
+      staggerIndex: 2,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80',
+      alt: 'Sound engineering mixing desk',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: 60, x: 10 },
+      splitY: 280,
+      staggerIndex: 6,
+    },
   },
   // Column 4 (Right Outer)
   {
     colIdx: 3,
-    offsetClass: 'pt-14 lg:pt-20',
-    upper: [
-      {
-        src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
-        alt: 'Youth strings rehearsal',
-        aspect: 'aspect-[1/1]',
-        splitY: -145,
-        entranceDirection: { y: 35, x: 20 },
-        staggerIndex: 3,
-      },
-    ],
-    lower: [
-      {
-        src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80',
-        alt: 'Orchestra masterclass',
-        aspect: 'aspect-[4/3]',
-        splitY: 135,
-        entranceDirection: { y: 45, x: 15 },
-        staggerIndex: 7,
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80',
-        alt: 'Vocal performance',
-        aspect: 'aspect-[4/5]',
-        splitY: 165,
-        entranceDirection: { y: 60, x: 25 },
-        staggerIndex: 11,
-      },
-    ],
+    top: {
+      src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+      alt: 'Youth strings rehearsal',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: -50, x: 30 },
+      splitY: -260,
+      staggerIndex: 3,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800&q=80',
+      alt: 'Brass orchestra masterclass',
+      aspect: 'aspect-[16/11]',
+      entranceDirection: { y: 50, x: 30 },
+      splitY: 260,
+      staggerIndex: 7,
+    },
   },
 ]
 
@@ -170,23 +121,23 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   })
 
-  const scrollCol1 = useTransform(scrollYProgress, [0, 1], [0, -80])
-  const scrollCol2 = useTransform(scrollYProgress, [0, 1], [0, 60])
-  const scrollCol3 = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const scrollCol4 = useTransform(scrollYProgress, [0, 1], [0, 80])
+  const scrollCol1 = useTransform(scrollYProgress, [0, 1], [0, -60])
+  const scrollCol2 = useTransform(scrollYProgress, [0, 1], [0, 40])
+  const scrollCol3 = useTransform(scrollYProgress, [0, 1], [0, -40])
+  const scrollCol4 = useTransform(scrollYProgress, [0, 1], [0, 60])
 
   const heroOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
   const heroY = useTransform(scrollYProgress, [0, 0.65], [0, -40])
 
-  // Mouse parallax (subtle 8px to 14px)
+  // Mouse parallax (subtle 6px to 12px)
   const col1MouseX = useTransform(smoothNormX, [-1, 1], [8, -8])
-  const col1MouseY = useTransform(smoothNormY, [-1, 1], [10, -10])
-  const col2MouseX = useTransform(smoothNormX, [-1, 1], [-10, 10])
-  const col2MouseY = useTransform(smoothNormY, [-1, 1], [-12, 12])
+  const col1MouseY = useTransform(smoothNormY, [-1, 1], [8, -8])
+  const col2MouseX = useTransform(smoothNormX, [-1, 1], [-8, 8])
+  const col2MouseY = useTransform(smoothNormY, [-1, 1], [-8, 8])
   const col3MouseX = useTransform(smoothNormX, [-1, 1], [8, -8])
-  const col3MouseY = useTransform(smoothNormY, [-1, 1], [10, -10])
+  const col3MouseY = useTransform(smoothNormY, [-1, 1], [8, -8])
   const col4MouseX = useTransform(smoothNormX, [-1, 1], [-8, 8])
-  const col4MouseY = useTransform(smoothNormY, [-1, 1], [-10, 10])
+  const col4MouseY = useTransform(smoothNormY, [-1, 1], [-8, 8])
 
   const columnParallax = [
     { scrollY: scrollCol1, mouseX: col1MouseX, mouseY: col1MouseY },
@@ -226,40 +177,42 @@ export default function Hero() {
     normY.set((y / rect.height) * 2 - 1)
   }
 
-  // Render tile with coordinated keyframe timeline:
-  // 10-25%: Entrance (opacity 0->1, clipPath reveal, subtle offset)
-  // 25-50%: Grid Formation (settled in masonry)
-  // 50-60%: Scale-down handled by container
-  // 60-73%: HORIZONTAL SPLIT (Upper moves translateY negative, Lower moves translateY positive)
-  const renderTile = (tile, isUpper) => {
-    const entranceDelay = 0.35 + tile.staggerIndex * 0.08
+  // Render individual card matching the clean Framer website cards:
+  // - Top card starts at +40px (towards center) and moves up to splitY (-260px ~ -280px)
+  // - Bottom card starts at -40px (towards center) and moves down to splitY (+260px ~ +280px)
+  // - Settles before split, then performs the horizontal split at 60-73%
+  const renderCard = (card, isTop) => {
+    const entranceDelay = 0.35 + card.staggerIndex * 0.07
 
     if (shouldReduceMotion) {
       return (
         <div
-          key={tile.src}
-          className={`w-full ${tile.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#202020] shadow-2xl shrink-0`}
+          key={card.src}
+          className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-2xl shrink-0`}
         >
-          <img src={tile.src} alt={tile.alt} className="w-full h-full object-cover" loading="lazy" />
+          <img src={card.src} alt={card.alt} className="w-full h-full object-cover" loading="lazy" />
         </div>
       )
     }
 
+    // Initial position covers center, then separates vertically
+    const initialY = isTop ? 40 : -40
+
     return (
       <motion.div
-        key={tile.src}
+        key={card.src}
         initial={{
           opacity: 0,
-          y: tile.entranceDirection.y,
-          x: tile.entranceDirection.x,
-          scale: 1.06,
+          y: card.entranceDirection.y + initialY,
+          x: card.entranceDirection.x,
+          scale: 1.05,
           clipPath: 'inset(100% 0% 0% 0%)',
         }}
         animate={{
           opacity: [0, 1, 1, 1],
-          x: [tile.entranceDirection.x, 0, 0, 0],
-          y: [tile.entranceDirection.y, 0, 0, tile.splitY],
-          scale: [1.06, 1, 1, 1],
+          x: [card.entranceDirection.x, 0, 0, 0],
+          y: [card.entranceDirection.y + initialY, initialY, initialY, card.splitY],
+          scale: [1.05, 1, 1, 1],
           clipPath: [
             'inset(100% 0% 0% 0%)',
             'inset(0% 0% 0% 0%)',
@@ -268,9 +221,9 @@ export default function Hero() {
           ],
         }}
         transition={{
-          duration: 3.0,
-          times: [0, 0.32, 0.72, 1], // 0-25% entrance, 25-60% hold, 60-73% horizontal split
-          delay: isUpper ? entranceDelay : entranceDelay + 0.05,
+          duration: 3.1,
+          times: [0, 0.32, 0.68, 1], // entrance (0-32%), hold (32-68%), split (68-100%)
+          delay: entranceDelay,
           ease: [0.22, 1, 0.36, 1],
         }}
         whileHover={
@@ -282,13 +235,13 @@ export default function Hero() {
               }
             : {}
         }
-        className={`w-full ${tile.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#202020] shadow-[0_20px_50px_rgba(0,0,0,0.85)] shrink-0 pointer-events-auto cursor-pointer transition-colors duration-300`}
+        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_20px_50px_rgba(0,0,0,0.85)] shrink-0 pointer-events-auto cursor-pointer transition-colors duration-300`}
       >
         <img
-          src={tile.src}
-          alt={tile.alt}
+          src={card.src}
+          alt={card.alt}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          loading={tile.staggerIndex < 4 ? 'eager' : 'lazy'}
+          loading={card.staggerIndex < 4 ? 'eager' : 'lazy'}
         />
       </motion.div>
     )
@@ -298,7 +251,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[760px] lg:h-[860px] bg-[#111] overflow-hidden flex items-center justify-center select-none"
+      className="relative w-full min-h-[820px] lg:h-[900px] xl:h-[940px] bg-[#111] overflow-hidden flex items-center justify-center select-none"
       aria-label="Bali Rudiment Hero Section"
     >
       {/* Cursor-Following Orange Spotlight (Active at 91-100%) */}
@@ -309,14 +262,14 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="absolute pointer-events-none z-[1] rounded-full mix-blend-screen"
           style={{
-            width: 320,
-            height: 320,
+            width: 340,
+            height: 340,
             left: spotlightX,
             top: spotlightY,
             x: '-50%',
             y: '-50%',
             background:
-              'radial-gradient(circle, rgba(196, 127, 77, 0.16) 0%, rgba(196, 127, 77, 0.08) 45%, rgba(196, 127, 77, 0) 70%)',
+              'radial-gradient(circle, rgba(196, 127, 77, 0.18) 0%, rgba(196, 127, 77, 0.08) 45%, rgba(196, 127, 77, 0) 70%)',
             filter: 'blur(35px)',
           }}
           aria-hidden="true"
@@ -324,19 +277,19 @@ export default function Hero() {
       )}
 
       {/* 
-        CENTRAL HERO CONTENT (Layer di belakang ubin gambar):
-        - Terletak di z-[5] di belakang grid ubin gambar (z-[20])
-        - Teks berada di belakang dan tersingkap saat ubin gambar split ke atas dan ke bawah
+        CENTRAL HERO CONTENT:
+        - Positioned cleanly in the horizontal opening between Top Row and Bottom Row
+        - 100% unobstructed after horizontal split
       */}
       <motion.div
         style={{
           opacity: shouldReduceMotion ? 1 : heroOpacity,
           y: shouldReduceMotion ? 0 : heroY,
         }}
-        className="absolute inset-0 z-[5] flex items-center justify-center pointer-events-none"
+        className="absolute inset-0 z-[10] flex items-center justify-center pointer-events-none"
       >
         <div className="max-w-[880px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
-          {/* Eyebrow: Appears at 73% right as the split finishes */}
+          {/* Eyebrow: Appears at 73% right as the split completes */}
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -352,7 +305,7 @@ export default function Hero() {
             - "RHYTHM." appears slightly afterward in burnt orange
             - Strict vertical text-mask reveal (overflow-hidden)
           */}
-          <h1 className="font-['Bebas_Neue'] text-[64px] sm:text-[92px] lg:text-[116px] leading-[0.92] tracking-tight">
+          <h1 className="font-['Bebas_Neue'] text-[68px] sm:text-[96px] lg:text-[120px] leading-[0.92] tracking-tight">
             {/* Line 1: "FIND YOUR" */}
             <span className="block overflow-hidden py-1">
               <motion.span
@@ -395,7 +348,7 @@ export default function Hero() {
               delay: 3.42, // 83% timeline marker
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="text-[17px] sm:text-[21px] lg:text-[23px] leading-relaxed text-[#b5ada4] mt-5 max-w-[640px]"
+            className="text-[17px] sm:text-[20px] lg:text-[22px] leading-relaxed text-[#b5ada4] mt-5 max-w-[640px]"
           >
             Build confidence, creativity and skill through music and performing arts.
           </motion.p>
@@ -452,91 +405,43 @@ export default function Hero() {
       </motion.div>
 
       {/* 
-        FOUR-COLUMN ASYMMETRIC IMAGE COLLAGE (Layer di depan teks z-[20]):
-        - Ubin gambar menutupi teks saat grid berkumpul (0–60%)
-        - Menyingkap teks di belakangnya saat horizontal split (60–73%)
-        - pointer-events-none pada container agar klik CTA di z-[5] tembus melalui celah tengah
+        FOUR-COLUMN IMAGE COLLAGE (Matching hero-load-animation.framer.website):
+        - 4 Columns: Col 1 & 2 on left, Col 3 & 4 on right
+        - Each column has 1 TOP card and 1 BOTTOM card
+        - At 60-73%: Top cards move UP (-splitY), Bottom cards move DOWN (+splitY)
+        - Leaves the middle center band completely clear for the headline
       */}
       <motion.div
-        initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.05 }}
-        animate={shouldReduceMotion ? { scale: 1 } : { scale: [1.05, 1.05, 1.0, 1.0] }}
+        initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.04 }}
+        animate={shouldReduceMotion ? { scale: 1 } : { scale: [1.04, 1.04, 1.0, 1.0] }}
         transition={{
-          duration: 3.0,
-          times: [0, 0.58, 0.68, 1], // scales down at 50-60% (~1.8s - 2.1s)
+          duration: 3.1,
+          times: [0, 0.58, 0.68, 1], // scales down at 50-60% into settled grid
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="absolute inset-0 z-[20] pointer-events-none opacity-85 lg:opacity-95 flex items-center justify-center"
-        style={{
-          maskImage:
-            'radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0) 96%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0) 96%)',
-        }}
+        className="absolute inset-0 z-[20] pointer-events-none flex items-center justify-center"
       >
-        <div className="flex justify-center items-center gap-4 md:gap-6 lg:gap-[24px] px-4 md:px-8 max-w-[1560px] w-full mx-auto h-full pointer-events-none">
-          {/* LEFT GROUP: Column 1 and Column 2 (Tight horizontal gap 24px) */}
-          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-end max-w-[560px] pointer-events-none">
-            {/* Column 1 */}
+        <div className="flex justify-between items-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-8 max-w-[1600px] w-full mx-auto h-full pointer-events-none">
+          {columnsData.map((col, idx) => (
             <motion.div
+              key={col.colIdx}
               style={{
-                y: shouldReduceMotion ? 0 : columnParallax[0].scrollY,
-                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[0].mouseX,
+                y: shouldReduceMotion ? 0 : columnParallax[idx].scrollY,
+                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[idx].mouseX,
               }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[0].offsetClass}`}
+              className="flex flex-col justify-between h-full py-2 sm:py-4 flex-1 max-w-[360px] pointer-events-none"
             >
-              {fourColumns[0].upper.map((tile) => renderTile(tile, true))}
-              {fourColumns[0].lower.map((tile) => renderTile(tile, false))}
-            </motion.div>
+              {/* Top Card: moves UP during split */}
+              <div className="w-full pointer-events-auto">
+                {renderCard(col.top, true)}
+              </div>
 
-            {/* Column 2 */}
-            <motion.div
-              style={{
-                y: shouldReduceMotion ? 0 : columnParallax[1].scrollY,
-                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[1].mouseX,
-              }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[1].offsetClass}`}
-            >
-              {fourColumns[1].upper.map((tile) => renderTile(tile, true))}
-              {fourColumns[1].lower.map((tile) => renderTile(tile, false))}
+              {/* Bottom Card: moves DOWN during split */}
+              <div className="w-full pointer-events-auto">
+                {renderCard(col.bottom, false)}
+              </div>
             </motion.div>
-          </div>
-
-          {/* 
-            ASYMMETRIC WIDE CENTER GAP (Column 2 to Column 3):
-            ~3-4x wider than the outer gaps (approx 80px - 110px on desktop)
-            Creates distinct visual separation framing the center headline
-          */}
-          <div
-            className="hidden lg:block w-[72px] xl:w-[104px] shrink-0 pointer-events-none"
-            aria-hidden="true"
-          />
-
-          {/* RIGHT GROUP: Column 3 and Column 4 (Tight horizontal gap 24px) */}
-          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-start max-w-[560px] pointer-events-none">
-            {/* Column 3 */}
-            <motion.div
-              style={{
-                y: shouldReduceMotion ? 0 : columnParallax[2].scrollY,
-                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[2].mouseX,
-              }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[2].offsetClass}`}
-            >
-              {fourColumns[2].upper.map((tile) => renderTile(tile, true))}
-              {fourColumns[2].lower.map((tile) => renderTile(tile, false))}
-            </motion.div>
-
-            {/* Column 4 */}
-            <motion.div
-              style={{
-                y: shouldReduceMotion ? 0 : columnParallax[3].scrollY,
-                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[3].mouseX,
-              }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[3].offsetClass}`}
-            >
-              {fourColumns[3].upper.map((tile) => renderTile(tile, true))}
-              {fourColumns[3].lower.map((tile) => renderTile(tile, false))}
-            </motion.div>
-          </div>
+          ))}
         </div>
       </motion.div>
     </section>
