@@ -1,22 +1,54 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+
+const navItems = [
+  { label: 'ABOUT', to: '/about' },
+  { label: 'PROGRAMS', to: '/programs', mega: true },
+  { label: 'EVENTS', to: '/events' },
+  { label: 'LOCATIONS', to: '/locations' },
+  { label: 'PRICING', to: '/pricing' },
+  { label: 'CONTACT', to: '/contact' },
+]
+
+const megaCategories = [
+  {
+    name: 'Instrumental Lessons',
+    desc: 'Drums · Piano · Guitar · Strings',
+    image:
+      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=70',
+  },
+  {
+    name: 'Vocal & Performing Arts',
+    desc: 'Voice · Movement · Theatre',
+    image:
+      'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=300&q=70',
+  },
+  {
+    name: 'Audio Production & Tech',
+    desc: 'DAW · Mixing · Sound Design',
+    image:
+      'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=300&q=70',
+  },
+  {
+    name: 'Ensemble & Masterclass',
+    desc: 'Bands · Clinics · Recital Prep',
+    image:
+      'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=300&q=70',
+  },
+]
 
 export default function Header() {
-  const [isVisible, setIsVisible] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  const navItems = [
-    { label: 'ABOUT', href: '#about' },
-    { label: 'PROGRAMS +', href: '#programs' },
-    { label: 'WHY US', href: '#why-us' },
-    { label: 'LOCATIONS', href: '#locations' },
-    { label: 'CONTACT', href: '#contact' },
-  ]
+  const [isMegaOpen, setIsMegaOpen] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  const isVisible = !isHome || scrolled
 
   useEffect(() => {
     const handleScroll = () => {
-      // Navbar muncul ketika scroll > 75% dari tinggi viewport
       const heroThreshold = window.innerHeight * 0.75
-      setIsVisible(window.scrollY > heroThreshold)
+      setScrolled(window.scrollY > heroThreshold)
       if (window.scrollY <= heroThreshold) {
         setIsMobileMenuOpen(false)
       }
@@ -26,6 +58,11 @@ export default function Header() {
     handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const linkClass = ({ isActive }) =>
+    `relative py-2 hover:text-[#c47f4d] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm ${
+      isActive ? 'text-[#c47f4d]' : 'text-[#f4f0ea]'
+    }`
 
   return (
     <>
@@ -39,8 +76,8 @@ export default function Header() {
       >
         <div className="max-w-[1440px] mx-auto px-5 md:px-20 h-full flex items-center justify-between">
           {/* Brand Logo */}
-          <a
-            href="#"
+          <Link
+            to="/"
             className="flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
           >
             <span className="font-['Bebas_Neue'] text-[26px] md:text-[30px] leading-none text-[#f4f0ea] tracking-wider group-hover:text-[#c47f4d] transition-colors">
@@ -49,33 +86,36 @@ export default function Header() {
             <span className="font-bold text-[11px] text-[#c47f4d] tracking-[0.2em] uppercase">
               Music Course &amp; Performing Arts
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden md:flex items-center gap-8 font-bold text-[12px] text-[#f4f0ea]"
+            className="hidden md:flex items-center gap-7 font-bold text-[12px] text-[#f4f0ea]"
             aria-label="Main Navigation"
+            onMouseLeave={() => setIsMegaOpen(false)}
           >
             {navItems.map((item) => (
-              <a
+              <div
                 key={item.label}
-                href={item.href}
-                className="relative py-2 hover:text-[#c47f4d] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm"
+                onMouseEnter={() => setIsMegaOpen(!!item.mega)}
+                className="relative"
               >
-                <span>{item.label}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#c47f4d] transition-all duration-300 group-hover:w-full" />
-              </a>
+                <NavLink to={item.to} className={linkClass}>
+                  <span>{item.label}</span>
+                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#c47f4d] transition-all duration-300 group-hover:w-full" />
+                </NavLink>
+              </div>
             ))}
           </nav>
 
           {/* Desktop CTA Button */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#book"
+            <Link
+              to="/book"
               className="inline-flex items-center justify-center h-[44px] px-7 bg-[#c47f4d] text-[#111] font-bold text-[12px] tracking-wider rounded hover:bg-[#d88f5d] transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
             >
               BOOK A TRIAL
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Hamburger Button */}
@@ -95,6 +135,49 @@ export default function Header() {
             </svg>
           </button>
         </div>
+
+        {/* Programs mega menu */}
+        {isMegaOpen && (
+          <div
+            className="absolute left-0 right-0 top-full bg-[#0e0d0d] border-b border-white/[0.08] shadow-2xl shadow-black/60"
+            onMouseEnter={() => setIsMegaOpen(true)}
+          >
+            <div className="max-w-[1440px] mx-auto px-5 md:px-20 py-8">
+              <div className="grid grid-cols-4 gap-5">
+                {megaCategories.map((c) => (
+                  <Link
+                    key={c.name}
+                    to="/programs"
+                    className="group block bg-[#181818] border border-white/10 hover:border-[#c47f4d]/40 rounded-xl overflow-hidden transition-colors"
+                  >
+                    <div className="h-[110px] overflow-hidden bg-[#222]">
+                      <img
+                        src={c.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <p className="font-bold text-[13px] text-[#f4f0ea] group-hover:text-[#c47f4d] transition-colors mb-1">
+                        {c.name}
+                      </p>
+                      <p className="text-[11px] text-[#8e877e]">{c.desc}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-1.5 mt-6 font-bold text-[12px] tracking-wider text-[#c47f4d] hover:text-[#d88f5d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm"
+              >
+                <span>VIEW ALL PROGRAMS</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Mobile Drawer Navigation */}
@@ -107,25 +190,25 @@ export default function Header() {
         >
           <nav className="flex flex-col gap-4 pt-4">
             {navItems.map((item) => (
-              <a
+              <NavLink
                 key={item.label}
-                href={item.href}
+                to={item.to}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="font-['Bebas_Neue'] text-3xl text-[#f4f0ea] hover:text-[#c47f4d] transition-colors py-2 border-b border-white/[0.05]"
               >
                 {item.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
 
           <div className="pt-6 border-t border-white/10 flex flex-col gap-3">
-            <a
-              href="#book"
+            <Link
+              to="/book"
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center h-[50px] bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wider rounded uppercase"
             >
               BOOK A FREE TRIAL ↗
-            </a>
+            </Link>
             <p className="text-center text-xs text-[#b5ada4]">
               Bali Rudiment Music &bull; Denpasar, Bali
             </p>

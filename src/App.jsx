@@ -1,29 +1,32 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Programs from './components/Programs'
-import WhyUs from './components/WhyUs'
-import Gallery from './components/Gallery'
-import Teachers from './components/Teachers'
-import Pricing from './components/Pricing'
-import Locations from './components/Locations'
-import Cta from './components/Cta'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
+import Home from './pages/Home'
+import About from './pages/About'
+import Programs from './pages/Programs'
+import Events from './pages/Events'
+import Locations from './pages/Locations'
+import Pricing from './pages/Pricing'
+import Contact from './pages/Contact'
+import Book from './pages/Book'
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
+      <ScrollToTop />
       <Header />
-      <Hero />
-      <About />
-      <Programs />
-      <WhyUs />
-      <Gallery />
-      <Teachers />
-      <Pricing />
-      <Locations />
-      <Cta />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/programs" element={<Programs />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/locations" element={<Locations />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/book" element={<Book />} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   )
 }

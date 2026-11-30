@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const CURRENT_YEAR = 2026
 
 export default function Footer() {
@@ -8,11 +10,12 @@ export default function Footer() {
   ]
 
   const navLinks = [
-    { label: 'ABOUT', href: '#about' },
-    { label: 'PROGRAMS', href: '#programs' },
-    { label: 'WHY US', href: '#why-us' },
-    { label: 'LOCATIONS', href: '#locations' },
-    { label: 'CONTACT', href: '#contact' },
+    { label: 'ABOUT', to: '/about' },
+    { label: 'PROGRAMS', to: '/programs' },
+    { label: 'EVENTS', to: '/events' },
+    { label: 'LOCATIONS', to: '/locations' },
+    { label: 'PRICING', to: '/pricing' },
+    { label: 'CONTACT', to: '/contact' },
   ]
 
   return (
@@ -30,13 +33,13 @@ export default function Footer() {
 
           <nav className="flex flex-wrap gap-6 md:gap-8 font-bold text-[12px] text-[#f4f0ea]" aria-label="Footer Navigation">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.to}
                 className="hover:text-[#c47f4d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
