@@ -8,90 +8,148 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 
-// 4 Columns, each having exactly 1 TOP tile and 1 BOTTOM tile (total 8 cards)
-// Creates the exact horizontal split from hero-load-animation.framer.website:
-// - Top cards move UP to the top edge
-// - Bottom cards move DOWN to the bottom edge
-// - Center remains completely pristine and unobstructed for the headline and CTA
+// 6 Columns forming an elliptical aperture encircling the center text:
+// - Outer columns (0 & 5): small vertical gap, cards closer to vertical center
+// - Mid columns (1 & 4): medium vertical gap
+// - Inner columns (2 & 3): large vertical gap, maximum clearance for the headline
+// Density increased, horizontal distance to text tightened.
 const columnsData = [
-  // Column 1 (Left Outer - visible on desktop)
+  // Column 0: Far Left Outer (visible on lg+)
   {
     colIdx: 0,
+    paddingY: 'py-2 lg:py-5',
     top: {
-      src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
-      alt: 'Live drum solo performance',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: -40, x: -20 },
-      splitY: -140,
+      src: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=600&q=80',
+      alt: 'Acoustic drumkit closeup',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -30, x: -20 },
+      splitY: -45,
+      initialY: -5,
       staggerIndex: 0,
     },
     bottom: {
-      src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
-      alt: 'Acoustic concert lighting',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: 40, x: -20 },
-      splitY: 140,
-      staggerIndex: 4,
-    },
-  },
-  // Column 2 (Left Inner)
-  {
-    colIdx: 1,
-    top: {
-      src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80',
-      alt: 'Contemporary dance stage',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: -50, x: -10 },
-      splitY: -150,
-      staggerIndex: 1,
-    },
-    bottom: {
-      src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=800&q=80',
-      alt: 'Grand piano practice',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: 50, x: -10 },
-      splitY: 150,
-      staggerIndex: 5,
-    },
-  },
-  // Column 3 (Right Inner)
-  {
-    colIdx: 2,
-    top: {
-      src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80',
-      alt: 'Band live sound stage',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: -50, x: 10 },
-      splitY: -150,
-      staggerIndex: 2,
-    },
-    bottom: {
-      src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80',
-      alt: 'Sound engineering mixing desk',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: 50, x: 10 },
-      splitY: 150,
+      src: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
+      alt: 'Acoustic guitar fingerstyle',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 30, x: -20 },
+      splitY: 45,
+      initialY: 5,
       staggerIndex: 6,
     },
   },
-  // Column 4 (Right Outer - visible on desktop)
+  // Column 1: Mid Left (visible on sm+)
+  {
+    colIdx: 1,
+    paddingY: 'py-6 lg:py-9',
+    top: {
+      src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
+      alt: 'Live drum solo performance',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -40, x: -15 },
+      splitY: -90,
+      initialY: -10,
+      staggerIndex: 1,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
+      alt: 'Concert stage illumination',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 40, x: -15 },
+      splitY: 90,
+      initialY: 10,
+      staggerIndex: 7,
+    },
+  },
+  // Column 2: Inner Left (closest to headline)
+  {
+    colIdx: 2,
+    paddingY: 'py-10 lg:py-16',
+    top: {
+      src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
+      alt: 'Contemporary dance stage',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -50, x: -8 },
+      splitY: -150,
+      initialY: -15,
+      staggerIndex: 2,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=600&q=80',
+      alt: 'Grand piano practice',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 50, x: -8 },
+      splitY: 150,
+      initialY: 15,
+      staggerIndex: 8,
+    },
+  },
+  // Column 3: Inner Right (closest to headline)
   {
     colIdx: 3,
+    paddingY: 'py-10 lg:py-16',
     top: {
-      src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
-      alt: 'Youth strings rehearsal',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: -40, x: 20 },
-      splitY: -140,
+      src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=600&q=80',
+      alt: 'Band live sound stage',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -50, x: 8 },
+      splitY: -150,
+      initialY: -15,
       staggerIndex: 3,
     },
     bottom: {
-      src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800&q=80',
-      alt: 'Brass orchestra masterclass',
-      aspect: 'aspect-[16/10] max-h-[150px] lg:max-h-[190px] xl:max-h-[210px]',
-      entranceDirection: { y: 40, x: 20 },
-      splitY: 140,
-      staggerIndex: 7,
+      src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80',
+      alt: 'Sound engineering mixing desk',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 50, x: 8 },
+      splitY: 150,
+      initialY: 15,
+      staggerIndex: 9,
+    },
+  },
+  // Column 4: Mid Right (visible on sm+)
+  {
+    colIdx: 4,
+    paddingY: 'py-6 lg:py-9',
+    top: {
+      src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+      alt: 'Youth strings rehearsal',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -40, x: 15 },
+      splitY: -90,
+      initialY: -10,
+      staggerIndex: 4,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80',
+      alt: 'Brass saxophone performance',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 40, x: 15 },
+      splitY: 90,
+      initialY: 10,
+      staggerIndex: 10,
+    },
+  },
+  // Column 5: Far Right Outer (visible on lg+)
+  {
+    colIdx: 5,
+    paddingY: 'py-2 lg:py-5',
+    top: {
+      src: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80',
+      alt: 'Vocal studio recording mic',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: -30, x: 20 },
+      splitY: -45,
+      initialY: -5,
+      staggerIndex: 5,
+    },
+    bottom: {
+      src: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80',
+      alt: 'Cellist orchestra session',
+      aspect: 'aspect-[4/3] max-h-[140px] lg:max-h-[175px]',
+      entranceDirection: { y: 30, x: 20 },
+      splitY: 45,
+      initialY: 5,
+      staggerIndex: 11,
     },
   },
 ]
@@ -121,29 +179,37 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   })
 
-  const scrollCol1 = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const scrollCol2 = useTransform(scrollYProgress, [0, 1], [0, 40])
-  const scrollCol3 = useTransform(scrollYProgress, [0, 1], [0, -40])
-  const scrollCol4 = useTransform(scrollYProgress, [0, 1], [0, 60])
+  const scrollCol0 = useTransform(scrollYProgress, [0, 1], [0, -35])
+  const scrollCol1 = useTransform(scrollYProgress, [0, 1], [0, 30])
+  const scrollCol2 = useTransform(scrollYProgress, [0, 1], [0, -45])
+  const scrollCol3 = useTransform(scrollYProgress, [0, 1], [0, -45])
+  const scrollCol4 = useTransform(scrollYProgress, [0, 1], [0, 30])
+  const scrollCol5 = useTransform(scrollYProgress, [0, 1], [0, -35])
 
   const heroOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
   const heroY = useTransform(scrollYProgress, [0, 0.65], [0, -40])
 
-  // Mouse parallax (subtle 6px to 12px)
-  const col1MouseX = useTransform(smoothNormX, [-1, 1], [8, -8])
-  const col1MouseY = useTransform(smoothNormY, [-1, 1], [8, -8])
-  const col2MouseX = useTransform(smoothNormX, [-1, 1], [-8, 8])
-  const col2MouseY = useTransform(smoothNormY, [-1, 1], [-8, 8])
-  const col3MouseX = useTransform(smoothNormX, [-1, 1], [8, -8])
-  const col3MouseY = useTransform(smoothNormY, [-1, 1], [8, -8])
-  const col4MouseX = useTransform(smoothNormX, [-1, 1], [-8, 8])
-  const col4MouseY = useTransform(smoothNormY, [-1, 1], [-8, 8])
+  // Mouse parallax across 6 columns
+  const col0MouseX = useTransform(smoothNormX, [-1, 1], [9, -9])
+  const col0MouseY = useTransform(smoothNormY, [-1, 1], [9, -9])
+  const col1MouseX = useTransform(smoothNormX, [-1, 1], [-7, 7])
+  const col1MouseY = useTransform(smoothNormY, [-1, 1], [-7, 7])
+  const col2MouseX = useTransform(smoothNormX, [-1, 1], [5, -5])
+  const col2MouseY = useTransform(smoothNormY, [-1, 1], [5, -5])
+  const col3MouseX = useTransform(smoothNormX, [-1, 1], [-5, 5])
+  const col3MouseY = useTransform(smoothNormY, [-1, 1], [-5, 5])
+  const col4MouseX = useTransform(smoothNormX, [-1, 1], [7, -7])
+  const col4MouseY = useTransform(smoothNormY, [-1, 1], [7, -7])
+  const col5MouseX = useTransform(smoothNormX, [-1, 1], [-9, 9])
+  const col5MouseY = useTransform(smoothNormY, [-1, 1], [-9, 9])
 
   const columnParallax = [
+    { scrollY: scrollCol0, mouseX: col0MouseX, mouseY: col0MouseY },
     { scrollY: scrollCol1, mouseX: col1MouseX, mouseY: col1MouseY },
     { scrollY: scrollCol2, mouseX: col2MouseX, mouseY: col2MouseY },
     { scrollY: scrollCol3, mouseX: col3MouseX, mouseY: col3MouseY },
     { scrollY: scrollCol4, mouseX: col4MouseX, mouseY: col4MouseY },
+    { scrollY: scrollCol5, mouseX: col5MouseX, mouseY: col5MouseY },
   ]
 
   useEffect(() => {
@@ -153,7 +219,6 @@ export default function Hero() {
     checkHover()
     window.addEventListener('resize', checkHover)
 
-    // Interactive state diaktifkan setelah animasi intro selesai
     const timer = setTimeout(() => {
       setIsInteractive(true)
     }, 3700)
@@ -177,25 +242,19 @@ export default function Hero() {
     normY.set((y / rect.height) * 2 - 1)
   }
 
-  // Render individual card matching the clean Framer website cards:
-  // - Top card stays in upper zone, then separates cleanly further UP
-  // - Bottom card stays in lower zone, then separates cleanly further DOWN
-  // - Settles before split, then performs the horizontal split at 68-100%
-  const renderCard = (card, isTop) => {
-    const entranceDelay = 0.35 + card.staggerIndex * 0.07
+  const renderCard = (card) => {
+    const entranceDelay = 0.3 + card.staggerIndex * 0.055
 
     if (shouldReduceMotion) {
       return (
         <div
           key={card.src}
-          className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-2xl shrink-0`}
+          className={`w-full ${card.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-xl shrink-0`}
         >
           <img src={card.src} alt={card.alt} className="w-full h-full object-cover" loading="lazy" />
         </div>
       )
     }
-
-    const initialY = isTop ? -10 : 10
 
     return (
       <motion.div
@@ -210,7 +269,7 @@ export default function Hero() {
         animate={{
           opacity: [0, 1, 1, 1],
           x: [card.entranceDirection.x, 0, 0, 0],
-          y: [card.entranceDirection.y, initialY, initialY, card.splitY],
+          y: [card.entranceDirection.y, card.initialY, card.initialY, card.splitY],
           scale: [0.9, 1, 1, 1],
           clipPath: [
             'inset(100% 0% 0% 0%)',
@@ -221,20 +280,20 @@ export default function Hero() {
         }}
         transition={{
           duration: 3.1,
-          times: [0, 0.32, 0.68, 1], // entrance (0-32%), hold (32-68%), split (68-100%)
+          times: [0, 0.32, 0.68, 1],
           delay: entranceDelay,
           ease: [0.22, 1, 0.36, 1],
         }}
         whileHover={
           isInteractive && !shouldReduceMotion
             ? {
-                scale: 1.03,
-                borderColor: 'rgba(196, 127, 77, 0.55)',
+                scale: 1.04,
+                borderColor: 'rgba(196, 127, 77, 0.6)',
                 transition: { duration: 0.25 },
               }
             : {}
         }
-        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_20px_50px_rgba(0,0,0,0.85)] shrink-0 pointer-events-auto cursor-pointer transition-colors duration-300`}
+        className={`w-full ${card.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_16px_40px_rgba(0,0,0,0.8)] shrink-0 pointer-events-auto cursor-pointer transition-colors duration-300`}
       >
         <img
           src={card.src}
@@ -253,7 +312,7 @@ export default function Hero() {
       className="relative w-full h-screen min-h-screen bg-[#111] overflow-hidden flex items-center justify-center select-none"
       aria-label="Bali Rudiment Hero Section"
     >
-      {/* Cursor-Following Orange Spotlight (Active at 91-100%) */}
+      {/* Cursor Spotlight */}
       {canHover && isInteractive && !shouldReduceMotion && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -275,16 +334,16 @@ export default function Hero() {
         />
       )}
 
-      {/* Soft Radial Scrim Behind Center Text for Uncompromised Legibility */}
+      {/* Radial Scrim Behind Center Headline */}
       <div
-        className="absolute inset-0 z-[20] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.82)_0%,rgba(17,17,17,0.4)_50%,transparent_80%)]"
+        className="absolute inset-0 z-[20] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.85)_0%,rgba(17,17,17,0.45)_55%,transparent_82%)]"
         aria-hidden="true"
       />
 
       {/* 
-        CENTRAL HERO CONTENT:
-        - Positioned cleanly with higher z-index (z-30) above cards
-        - 100% unobstructed, crisp, and accessible
+        CENTRAL HERO CONTENT (z-30):
+        - Encircled seamlessly by the 6-column card arch
+        - Center clearance wide open
       */}
       <motion.div
         style={{
@@ -293,8 +352,8 @@ export default function Hero() {
         }}
         className="absolute inset-0 z-[30] flex items-center justify-center pointer-events-none"
       >
-        <div className="max-w-[880px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
-          {/* Eyebrow: Appears at 73% right as the split completes */}
+        <div className="max-w-[840px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
+          {/* Eyebrow */}
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -304,14 +363,8 @@ export default function Hero() {
             Music &bull; Movement &bull; Performance
           </motion.p>
 
-          {/* 
-            73-83%: HEADLINE REVEAL
-            - "FIND YOUR" appears first
-            - "RHYTHM." appears slightly afterward in burnt orange
-            - Strict vertical text-mask reveal (overflow-hidden)
-          */}
-          <h1 className="font-['Bebas_Neue'] text-[68px] sm:text-[96px] lg:text-[120px] leading-[0.92] tracking-tight">
-            {/* Line 1: "FIND YOUR" */}
+          {/* Headline Reveal */}
+          <h1 className="font-['Bebas_Neue'] text-[68px] sm:text-[92px] lg:text-[116px] leading-[0.92] tracking-tight">
             <span className="block overflow-hidden py-1">
               <motion.span
                 className="block text-[#f4f0ea]"
@@ -319,7 +372,7 @@ export default function Hero() {
                 animate={{ y: '0%' }}
                 transition={{
                   duration: 0.85,
-                  delay: 2.95, // 73% timeline marker
+                  delay: 2.95,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -327,7 +380,6 @@ export default function Hero() {
               </motion.span>
             </span>
 
-            {/* Line 2: "RHYTHM." in Burnt Orange #C47F4D */}
             <span className="block overflow-hidden py-1">
               <motion.span
                 className="block text-[#c47f4d]"
@@ -335,7 +387,7 @@ export default function Hero() {
                 animate={{ y: '0%' }}
                 transition={{
                   duration: 0.85,
-                  delay: 3.12, // slightly afterward
+                  delay: 3.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -344,27 +396,27 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* 83-91%: Supporting Description Fade In */}
+          {/* Description */}
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.7,
-              delay: 3.42, // 83% timeline marker
+              delay: 3.42,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="text-[17px] sm:text-[20px] lg:text-[22px] leading-relaxed text-[#b5ada4] mt-5 max-w-[640px]"
+            className="text-[16px] sm:text-[19px] lg:text-[21px] leading-relaxed text-[#b5ada4] mt-5 max-w-[620px]"
           >
             Build confidence, creativity and skill through music and performing arts.
           </motion.p>
 
-          {/* 83-91%: Call-to-Action Buttons Fade In */}
+          {/* CTA Buttons */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.7,
-              delay: 3.6, // right after description
+              delay: 3.6,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
@@ -382,7 +434,7 @@ export default function Hero() {
                   : {}
               }
               whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
-              className="inline-flex items-center justify-center h-[54px] px-8 bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wide rounded shadow-lg shadow-[#c47f4d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
+              className="inline-flex items-center justify-center h-[52px] px-8 bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wide rounded shadow-lg shadow-[#c47f4d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
             >
               BOOK A TRIAL ↗
             </motion.a>
@@ -401,7 +453,7 @@ export default function Hero() {
                   : {}
               }
               whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
-              className="inline-flex items-center justify-center h-[54px] px-8 bg-[#202020]/90 backdrop-blur-md text-[#f4f0ea] border border-white/10 font-bold text-[12px] tracking-wide rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
+              className="inline-flex items-center justify-center h-[52px] px-8 bg-[#202020]/80 backdrop-blur-sm border border-white/10 text-[#f4f0ea] font-bold text-[13px] tracking-wide rounded hover:border-white/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
             >
               EXPLORE PROGRAMS
             </motion.a>
@@ -410,23 +462,23 @@ export default function Hero() {
       </motion.div>
 
       {/* 
-        FOUR-COLUMN IMAGE COLLAGE (Matching hero-load-animation.framer.website):
-        - 4 Columns: Col 1 & 2 on left, Col 3 & 4 on right
-        - Each column has 1 TOP card and 1 BOTTOM card
-        - Behind the text layer (z-10) with vertical edge fade mask
-        - Columns split cleanly up and down, keeping the center corridor open
+        SIX-COLUMN IMAGE COLLAGE (Encircling Aperture):
+        - 6 Columns: 3 on left, 3 on right
+        - Outer columns have narrow vertical gap (cards closer together)
+        - Inner columns have wide vertical gap (encircling the text)
+        - Masked with vertical top & bottom fade
       */}
       <motion.div
         initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.04 }}
         animate={shouldReduceMotion ? { scale: 1 } : { scale: [1.04, 1.04, 1.0, 1.0] }}
         transition={{
           duration: 3.1,
-          times: [0, 0.58, 0.68, 1], // scales down at 50-60% into settled grid
+          times: [0, 0.58, 0.68, 1],
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="absolute inset-0 z-[10] pointer-events-none flex items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]"
+        className="absolute inset-0 z-[10] pointer-events-none flex items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
       >
-        <div className="flex justify-between items-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-8 max-w-[1600px] w-full mx-auto h-full pointer-events-none">
+        <div className="flex justify-between items-center gap-2 sm:gap-3 lg:gap-4 px-2 sm:px-4 lg:px-6 max-w-[1520px] w-full mx-auto h-full pointer-events-none">
           {columnsData.map((col, idx) => (
             <motion.div
               key={col.colIdx}
@@ -434,18 +486,22 @@ export default function Hero() {
                 y: shouldReduceMotion ? 0 : columnParallax[idx].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[idx].mouseX,
               }}
-              className={`flex flex-col justify-between h-full py-6 sm:py-8 lg:py-12 flex-1 max-w-[340px] pointer-events-none ${
-                col.colIdx === 0 || col.colIdx === 3 ? 'hidden xl:flex' : 'flex'
+              className={`flex flex-col justify-between h-full ${col.paddingY} flex-1 min-w-[110px] max-w-[240px] pointer-events-none ${
+                col.colIdx === 0 || col.colIdx === 5
+                  ? 'hidden lg:flex'
+                  : col.colIdx === 1 || col.colIdx === 4
+                    ? 'hidden sm:flex'
+                    : 'flex'
               } opacity-40 md:opacity-100 transition-opacity duration-500`}
             >
-              {/* Top Card: moves UP during split */}
+              {/* Top Card */}
               <div className="w-full pointer-events-auto">
-                {renderCard(col.top, true)}
+                {renderCard(col.top)}
               </div>
 
-              {/* Bottom Card: moves DOWN during split */}
+              {/* Bottom Card */}
               <div className="w-full pointer-events-auto">
-                {renderCard(col.bottom, false)}
+                {renderCard(col.bottom)}
               </div>
             </motion.div>
           ))}
