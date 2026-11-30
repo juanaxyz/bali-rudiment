@@ -282,7 +282,7 @@ export default function Hero() {
               }
             : {}
         }
-        className={`w-full ${tile.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#202020] shadow-2xl shrink-0 cursor-pointer transition-colors duration-300`}
+        className={`w-full ${tile.aspect} rounded-xl overflow-hidden border border-white/10 bg-[#202020] shadow-[0_20px_50px_rgba(0,0,0,0.85)] shrink-0 pointer-events-auto cursor-pointer transition-colors duration-300`}
       >
         <img
           src={tile.src}
@@ -324,11 +324,138 @@ export default function Hero() {
       )}
 
       {/* 
-        FOUR-COLUMN ASYMMETRIC IMAGE COLLAGE:
-        - Gap Col 1-2: 24px
-        - Gap Col 2-3 (Center): 80px - 110px (3-4x wider!)
-        - Gap Col 3-4: 24px
-        - 50-60%: Scale down slightly from 1.05 to 1.0 into settled composition
+        CENTRAL HERO CONTENT (Layer di belakang ubin gambar):
+        - Terletak di z-[5] di belakang grid ubin gambar (z-[20])
+        - Teks berada di belakang dan tersingkap saat ubin gambar split ke atas dan ke bawah
+      */}
+      <motion.div
+        style={{
+          opacity: shouldReduceMotion ? 1 : heroOpacity,
+          y: shouldReduceMotion ? 0 : heroY,
+        }}
+        className="absolute inset-0 z-[5] flex items-center justify-center pointer-events-none"
+      >
+        <div className="max-w-[880px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
+          {/* Eyebrow: Appears at 73% right as the split finishes */}
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 2.85, ease: [0.22, 1, 0.36, 1] }}
+            className="font-bold text-[11px] sm:text-[13px] tracking-[0.24em] text-[#c47f4d] uppercase mb-4"
+          >
+            Music &bull; Movement &bull; Performance
+          </motion.p>
+
+          {/* 
+            73-83%: HEADLINE REVEAL
+            - "FIND YOUR" appears first
+            - "RHYTHM." appears slightly afterward in burnt orange
+            - Strict vertical text-mask reveal (overflow-hidden)
+          */}
+          <h1 className="font-['Bebas_Neue'] text-[64px] sm:text-[92px] lg:text-[116px] leading-[0.92] tracking-tight">
+            {/* Line 1: "FIND YOUR" */}
+            <span className="block overflow-hidden py-1">
+              <motion.span
+                className="block text-[#f4f0ea]"
+                initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
+                animate={{ y: '0%' }}
+                transition={{
+                  duration: 0.85,
+                  delay: 2.95, // 73% timeline marker
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                FIND YOUR
+              </motion.span>
+            </span>
+
+            {/* Line 2: "RHYTHM." in Burnt Orange #C47F4D */}
+            <span className="block overflow-hidden py-1">
+              <motion.span
+                className="block text-[#c47f4d]"
+                initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
+                animate={{ y: '0%' }}
+                transition={{
+                  duration: 0.85,
+                  delay: 3.12, // slightly afterward
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                RHYTHM.
+              </motion.span>
+            </span>
+          </h1>
+
+          {/* 83-91%: Supporting Description Fade In */}
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: 3.42, // 83% timeline marker
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="text-[17px] sm:text-[21px] lg:text-[23px] leading-relaxed text-[#b5ada4] mt-5 max-w-[640px]"
+          >
+            Build confidence, creativity and skill through music and performing arts.
+          </motion.p>
+
+          {/* 83-91%: Call-to-Action Buttons Fade In */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: 3.6, // right after description
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
+          >
+            <motion.a
+              href="#book"
+              whileHover={
+                isInteractive && !shouldReduceMotion
+                  ? {
+                      scale: 1.02,
+                      y: -2,
+                      backgroundColor: '#d88f5d',
+                      transition: { duration: 0.2 },
+                    }
+                  : {}
+              }
+              whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
+              className="inline-flex items-center justify-center h-[54px] px-8 bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wide rounded shadow-lg shadow-[#c47f4d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
+            >
+              BOOK A TRIAL ↗
+            </motion.a>
+
+            <motion.a
+              href="#programs"
+              whileHover={
+                isInteractive && !shouldReduceMotion
+                  ? {
+                      scale: 1.02,
+                      y: -2,
+                      borderColor: 'rgba(255, 255, 255, 0.25)',
+                      backgroundColor: 'rgba(41, 38, 35, 0.95)',
+                      transition: { duration: 0.2 },
+                    }
+                  : {}
+              }
+              whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
+              className="inline-flex items-center justify-center h-[54px] px-8 bg-[#202020]/90 backdrop-blur-md text-[#f4f0ea] border border-white/10 font-bold text-[12px] tracking-wide rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
+            >
+              EXPLORE PROGRAMS
+            </motion.a>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* 
+        FOUR-COLUMN ASYMMETRIC IMAGE COLLAGE (Layer di depan teks z-[20]):
+        - Ubin gambar menutupi teks saat grid berkumpul (0–60%)
+        - Menyingkap teks di belakangnya saat horizontal split (60–73%)
+        - pointer-events-none pada container agar klik CTA di z-[5] tembus melalui celah tengah
       */}
       <motion.div
         initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.05 }}
@@ -338,24 +465,24 @@ export default function Hero() {
           times: [0, 0.58, 0.68, 1], // scales down at 50-60% (~1.8s - 2.1s)
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="absolute inset-0 z-0 pointer-events-auto opacity-35 lg:opacity-45 flex items-center justify-center"
+        className="absolute inset-0 z-[20] pointer-events-none opacity-85 lg:opacity-95 flex items-center justify-center"
         style={{
           maskImage:
-            'radial-gradient(ellipse at center, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 94%)',
+            'radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0) 96%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse at center, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 94%)',
+            'radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0) 96%)',
         }}
       >
-        <div className="flex justify-center items-center gap-4 md:gap-6 lg:gap-[24px] px-4 md:px-8 max-w-[1560px] w-full mx-auto h-full">
+        <div className="flex justify-center items-center gap-4 md:gap-6 lg:gap-[24px] px-4 md:px-8 max-w-[1560px] w-full mx-auto h-full pointer-events-none">
           {/* LEFT GROUP: Column 1 and Column 2 (Tight horizontal gap 24px) */}
-          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-end max-w-[560px]">
+          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-end max-w-[560px] pointer-events-none">
             {/* Column 1 */}
             <motion.div
               style={{
                 y: shouldReduceMotion ? 0 : columnParallax[0].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[0].mouseX,
               }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 ${fourColumns[0].offsetClass}`}
+              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[0].offsetClass}`}
             >
               {fourColumns[0].upper.map((tile) => renderTile(tile, true))}
               {fourColumns[0].lower.map((tile) => renderTile(tile, false))}
@@ -367,7 +494,7 @@ export default function Hero() {
                 y: shouldReduceMotion ? 0 : columnParallax[1].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[1].mouseX,
               }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 ${fourColumns[1].offsetClass}`}
+              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[1].offsetClass}`}
             >
               {fourColumns[1].upper.map((tile) => renderTile(tile, true))}
               {fourColumns[1].lower.map((tile) => renderTile(tile, false))}
@@ -385,14 +512,14 @@ export default function Hero() {
           />
 
           {/* RIGHT GROUP: Column 3 and Column 4 (Tight horizontal gap 24px) */}
-          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-start max-w-[560px]">
+          <div className="flex gap-4 md:gap-6 lg:gap-[24px] flex-1 justify-start max-w-[560px] pointer-events-none">
             {/* Column 3 */}
             <motion.div
               style={{
                 y: shouldReduceMotion ? 0 : columnParallax[2].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[2].mouseX,
               }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 ${fourColumns[2].offsetClass}`}
+              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[2].offsetClass}`}
             >
               {fourColumns[2].upper.map((tile) => renderTile(tile, true))}
               {fourColumns[2].lower.map((tile) => renderTile(tile, false))}
@@ -404,146 +531,13 @@ export default function Hero() {
                 y: shouldReduceMotion ? 0 : columnParallax[3].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[3].mouseX,
               }}
-              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 ${fourColumns[3].offsetClass}`}
+              className={`flex flex-col gap-4 md:gap-6 w-[150px] sm:w-[190px] lg:w-[240px] shrink-0 pointer-events-none ${fourColumns[3].offsetClass}`}
             >
               {fourColumns[3].upper.map((tile) => renderTile(tile, true))}
               {fourColumns[3].lower.map((tile) => renderTile(tile, false))}
             </motion.div>
           </div>
         </div>
-      </motion.div>
-
-      {/* Soft dark vignette protecting text legibility */}
-      <div
-        className="absolute inset-0 z-[2] bg-gradient-to-b from-[#111]/75 via-[#111]/45 to-[#111] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* 
-        CENTRAL HERO CONTENT:
-        - Completely hidden during 0-73% (Grid formation + Scale down + Horizontal split)
-        - 73-83%: Headline reveals in the newly opened center gap via vertical text-mask
-        - 83-91%: Description and CTA fade in
-      */}
-      <motion.div
-        style={{
-          opacity: shouldReduceMotion ? 1 : heroOpacity,
-          y: shouldReduceMotion ? 0 : heroY,
-        }}
-        className="relative z-10 max-w-[880px] mx-auto px-5 text-center flex flex-col items-center pointer-events-auto"
-      >
-        {/* Eyebrow: Appears at 73% right as the split finishes */}
-        <motion.p
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 2.85, ease: [0.22, 1, 0.36, 1] }}
-          className="font-bold text-[11px] sm:text-[13px] tracking-[0.24em] text-[#c47f4d] uppercase mb-4"
-        >
-          Music &bull; Movement &bull; Performance
-        </motion.p>
-
-        {/* 
-          73-83%: HEADLINE REVEAL
-          - "FIND YOUR" appears first
-          - "RHYTHM." appears slightly afterward in burnt orange
-          - Strict vertical text-mask reveal (overflow-hidden)
-        */}
-        <h1 className="font-['Bebas_Neue'] text-[64px] sm:text-[92px] lg:text-[116px] leading-[0.92] tracking-tight">
-          {/* Line 1: "FIND YOUR" */}
-          <span className="block overflow-hidden py-1">
-            <motion.span
-              className="block text-[#f4f0ea]"
-              initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
-              animate={{ y: '0%' }}
-              transition={{
-                duration: 0.85,
-                delay: 2.95, // 73% timeline marker
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              FIND YOUR
-            </motion.span>
-          </span>
-
-          {/* Line 2: "RHYTHM." in Burnt Orange #C47F4D */}
-          <span className="block overflow-hidden py-1">
-            <motion.span
-              className="block text-[#c47f4d]"
-              initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
-              animate={{ y: '0%' }}
-              transition={{
-                duration: 0.85,
-                delay: 3.12, // slightly afterward
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              RHYTHM.
-            </motion.span>
-          </span>
-        </h1>
-
-        {/* 83-91%: Supporting Description Fade In */}
-        <motion.p
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.7,
-            delay: 3.42, // 83% timeline marker
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="text-[17px] sm:text-[21px] lg:text-[23px] leading-relaxed text-[#b5ada4] mt-5 max-w-[640px]"
-        >
-          Build confidence, creativity and skill through music and performing arts.
-        </motion.p>
-
-        {/* 83-91%: Call-to-Action Buttons Fade In */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.7,
-            delay: 3.6, // right after description
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
-        >
-          <motion.a
-            href="#book"
-            whileHover={
-              isInteractive && !shouldReduceMotion
-                ? {
-                    scale: 1.02,
-                    y: -2,
-                    backgroundColor: '#d88f5d',
-                    transition: { duration: 0.2 },
-                  }
-                : {}
-            }
-            whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
-            className="inline-flex items-center justify-center h-[54px] px-8 bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wide rounded shadow-lg shadow-[#c47f4d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
-          >
-            BOOK A TRIAL ↗
-          </motion.a>
-
-          <motion.a
-            href="#programs"
-            whileHover={
-              isInteractive && !shouldReduceMotion
-                ? {
-                    scale: 1.02,
-                    y: -2,
-                    borderColor: 'rgba(255, 255, 255, 0.25)',
-                    backgroundColor: 'rgba(41, 38, 35, 0.95)',
-                    transition: { duration: 0.2 },
-                  }
-                : {}
-            }
-            whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.98, y: 0 } : {}}
-            className="inline-flex items-center justify-center h-[54px] px-8 bg-[#202020]/90 backdrop-blur-md text-[#f4f0ea] border border-white/10 font-bold text-[12px] tracking-wide rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
-          >
-            EXPLORE PROGRAMS
-          </motion.a>
-        </motion.div>
       </motion.div>
     </section>
   )
