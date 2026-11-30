@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'framer-motion'
+
 const programs = [
   {
     title: 'INSTRUMENTAL LESSONS',
@@ -34,6 +36,7 @@ const programs = [
 ]
 
 export default function Programs() {
+  const shouldReduceMotion = useReducedMotion()
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-16 md:py-24" id="programs">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-14 gap-4">
@@ -52,9 +55,19 @@ export default function Programs() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {programs.map((p) => (
-          <div
+          <motion.div
             key={p.title}
-            className="group flex flex-col sm:flex-row gap-6 bg-[#181818] hover:bg-[#1e1d1b] border border-white/10 hover:border-[#c47f4d]/40 rounded-2xl p-6 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-black/40"
+            initial={shouldReduceMotion ? false : { y: 26 }}
+            whileInView={shouldReduceMotion ? undefined : { y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{
+              type: 'spring',
+              stiffness: 80,
+              damping: 18,
+              mass: 1,
+            }}
+            whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+            className="group flex flex-col sm:flex-row gap-6 bg-[#181818] hover:bg-[#1e1d1b] border border-white/10 hover:border-[#c47f4d]/40 rounded-2xl p-6 transition-colors duration-300 shadow-lg hover:shadow-2xl hover:shadow-black/40"
           >
             {/* Image Thumbnail */}
             <div className="w-full sm:w-[200px] h-[180px] sm:h-auto rounded-xl overflow-hidden border border-white/10 shrink-0 bg-[#222]">
@@ -106,7 +119,7 @@ export default function Programs() {
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 

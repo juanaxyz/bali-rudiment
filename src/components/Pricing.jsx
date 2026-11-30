@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'framer-motion'
+
 const plans = [
   {
     title: 'INDIVIDUAL MENTORSHIP',
@@ -27,6 +29,7 @@ const plans = [
 ]
 
 export default function Pricing() {
+  const shouldReduceMotion = useReducedMotion()
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-16 md:py-24" id="pricing">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-14 gap-4">
@@ -45,9 +48,20 @@ export default function Pricing() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         {plans.map((p) => (
-          <div
+          <motion.div
             key={p.title}
-            className={`relative rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 border ${
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{
+              type: 'spring',
+              stiffness: 85,
+              damping: 18,
+              mass: 1,
+              delay: p.popular ? 0.08 : 0,
+            }}
+            whileHover={shouldReduceMotion ? undefined : { y: p.popular ? -8 : -5 }}
+            className={`relative rounded-2xl p-7 flex flex-col justify-between transition-colors duration-300 border ${
               p.popular
                 ? 'bg-[#1e1c1a] border-[#c47f4d]/50 shadow-xl shadow-[#c47f4d]/10'
                 : 'bg-[#181818] border-white/10 hover:border-white/20'
@@ -98,7 +112,7 @@ export default function Pricing() {
             >
               BOOK TRIAL CLASS ↗
             </a>
-          </div>
+          </motion.div>
         ))}
       </div>
 

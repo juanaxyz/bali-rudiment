@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'framer-motion'
+
 const teachers = [
   {
     name: 'WAYAN KRISNA',
@@ -22,6 +24,7 @@ const teachers = [
 ]
 
 export default function Teachers() {
+  const shouldReduceMotion = useReducedMotion()
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 pt-12 md:pt-16">
       <p className="font-bold text-[11px] text-[#c47f4d] mb-2">OUR TEACHERS</p>
@@ -30,19 +33,33 @@ export default function Teachers() {
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        {teachers.map((t) => (
-          <div key={t.name} className="flex flex-col">
+        {teachers.map((t, i) => (
+          <motion.div
+            key={t.name}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{
+              type: 'spring',
+              stiffness: 90,
+              damping: 18,
+              mass: 0.9,
+              delay: i * 0.09,
+            }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            className="flex flex-col"
+          >
             <div className="w-full h-[270px] rounded-lg overflow-hidden mb-4 bg-[#242321]">
               <img
                 src={t.image}
                 alt={t.name}
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-300"
                 loading="lazy"
               />
             </div>
             <p className="font-bold text-[15px] text-[#f4f0ea] mb-1">{t.name}</p>
             <p className="text-[11px] text-[#b5ada4]">{t.role}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
 

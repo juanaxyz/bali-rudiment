@@ -33,7 +33,7 @@ export default function Gallery() {
 
         <div className="h-[150px] rounded-lg overflow-hidden relative group">
           <img
-            src="https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=400&q=80"
+            src="https://images.unsplash.com/photo-1521302200778-33500795e128?auto=format&fit=crop&w=400&q=80"
             alt="Piano student rehearsal"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"

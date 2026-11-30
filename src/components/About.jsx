@@ -1,4 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion'
+
 export default function About() {
+  const shouldReduceMotion = useReducedMotion()
   const pillars = [
     {
       num: '01',
@@ -37,8 +40,21 @@ export default function About() {
 
       {/* 3 Distilled Pillars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-8 border-t border-[#393633]">
-        {pillars.map((pillar) => (
-          <div key={pillar.num} className="flex flex-col">
+        {pillars.map((pillar, i) => (
+          <motion.div
+            key={pillar.num}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+            transition={{
+              type: 'spring',
+              stiffness: 90,
+              damping: 16,
+              mass: 0.9,
+              delay: i * 0.12,
+            }}
+            className="flex flex-col"
+          >
             <span className="font-['Bebas_Neue'] text-[24px] text-[#c47f4d] mb-2 tracking-wider">
               {pillar.num}
             </span>
@@ -48,7 +64,7 @@ export default function About() {
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#b5ada4]">
               {pillar.desc}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
