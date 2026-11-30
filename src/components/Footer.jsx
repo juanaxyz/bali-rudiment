@@ -1,32 +1,65 @@
+const CURRENT_YEAR = 2026
+
 export default function Footer() {
+  const socialLinks = [
+    { label: 'Instagram', href: 'https://instagram.com/balirudiment' },
+    { label: 'YouTube', href: 'https://youtube.com/@balirudiment' },
+    { label: 'WhatsApp', href: 'https://wa.me/6281234567890' },
+  ]
+
+  const navLinks = [
+    { label: 'ABOUT', href: '#about' },
+    { label: 'PROGRAMS', href: '#programs' },
+    { label: 'WHY US', href: '#why-us' },
+    { label: 'LOCATIONS', href: '#locations' },
+    { label: 'CONTACT', href: '#contact' },
+  ]
+
   return (
-    <footer className="bg-[#111]" id="contact">
+    <footer className="bg-[#111] border-t border-white/[0.06]" id="contact">
       <div className="max-w-[1440px] mx-auto px-5 md:px-20 pt-16 pb-12">
         <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
           <div className="flex flex-col">
-            <span className="font-['Bebas_Neue'] text-[32px] leading-tight text-[#f4f0ea]">
+            <span className="font-['Bebas_Neue'] text-[32px] md:text-[36px] leading-tight text-[#f4f0ea]">
               BALI RUDIMENT
             </span>
-            <span className="font-bold text-[10px] text-[#c47f4d] tracking-wider">
-              MUSIC COURSE & PERFORMING ARTS
+            <span className="font-bold text-[11px] text-[#c47f4d] tracking-[0.2em] uppercase">
+              Music Course &amp; Performing Arts
             </span>
           </div>
 
-          <nav className="flex flex-wrap gap-6 md:gap-8 font-bold text-[12px] text-[#f4f0ea]">
-            <a href="#about" className="hover:text-[#c47f4d] transition-colors">ABOUT</a>
-            <a href="#programs" className="hover:text-[#c47f4d] transition-colors">PROGRAMS</a>
-            <a href="#events" className="hover:text-[#c47f4d] transition-colors">EVENTS</a>
-            <a href="#locations" className="hover:text-[#c47f4d] transition-colors">LOCATIONS</a>
-            <a href="#contact" className="hover:text-[#c47f4d] transition-colors">CONTACT</a>
+          <nav className="flex flex-wrap gap-6 md:gap-8 font-bold text-[12px] text-[#f4f0ea]" aria-label="Footer Navigation">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="hover:text-[#c47f4d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
         </div>
 
-        <p className="text-[13px] text-[#b5ada4] mb-20 md:mb-36">
-          Instagram &middot; YouTube &middot; WhatsApp
-        </p>
+        {/* Real interactive social links */}
+        <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#b5ada4] mb-16 md:mb-24">
+          {socialLinks.map((social, i) => (
+            <span key={social.label} className="inline-flex items-center gap-4">
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#c47f4d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm"
+              >
+                {social.label}
+              </a>
+              {i < socialLinks.length - 1 && <span className="text-[#555]">&middot;</span>}
+            </span>
+          ))}
+        </div>
 
-        <p className="text-[11px] text-[#b5ada4]">
-          &copy; Bali Rudiment &mdash; All rights reserved
+        <p className="text-[12px] text-[#8e877e]">
+          &copy; {CURRENT_YEAR} Bali Rudiment &mdash; All rights reserved. Denpasar, Bali.
         </p>
       </div>
     </footer>

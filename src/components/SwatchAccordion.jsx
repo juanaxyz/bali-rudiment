@@ -78,10 +78,20 @@ export default function SwatchAccordion({
           return (
             <div
               key={item.title}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isOpen}
+              aria-label={`${item.title} - ${isOpen ? 'Expanded' : 'Collapsed'}`}
               onPointerEnter={(e) => onStripEnter(e, index)}
               onPointerLeave={onStripLeave}
               onClick={() => handleOpen(index)}
-              className={`relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  handleOpen(index)
+                }
+              }}
+              className={`relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] ${
                 isOpen
                   ? 'flex-[5] min-w-0 md:min-h-0'
                   : 'flex-[1] min-w-[72px] md:min-w-[80px] h-[72px] md:h-full shrink-0'
@@ -176,7 +186,8 @@ export default function SwatchAccordion({
                   {item.buttonText && (
                     <a
                       href={item.link || '#programs'}
-                      className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#c47f4d] text-[#111] font-bold text-xs tracking-wider uppercase hover:bg-[#d88f5d] transition-all hover:scale-105 active:scale-95 shadow-lg shadow-[#c47f4d]/20"
+                      tabIndex={isOpen ? 0 : -1}
+                      className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#c47f4d] text-[#111] font-bold text-xs tracking-wider uppercase hover:bg-[#d88f5d] transition-all hover:scale-105 active:scale-95 shadow-lg shadow-[#c47f4d]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4f0ea]"
                     >
                       <span>{item.buttonText}</span>
                       <ArrowIcon />

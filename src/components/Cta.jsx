@@ -1,15 +1,28 @@
 export default function Cta() {
+  const whatsappUrl =
+    'https://wa.me/6281234567890?text=' +
+    encodeURIComponent('Halo Bali Rudiment, saya tertarik untuk mencoba free trial class musik & performing arts.')
+
   return (
-    <section className="bg-[#c47f4d] mt-12 md:mt-16" id="book">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-20 py-12 md:py-16 min-h-[300px] md:min-h-[330px] flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <h2 className="font-['Bebas_Neue'] text-[40px] sm:text-[52px] leading-tight text-[#f4f0ea]">
-          YOUR MUSICAL JOURNEY<br />STARTS HERE.
-        </h2>
+    <section className="bg-[#c47f4d] mt-16 md:mt-24" id="book">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <span className="font-bold text-[12px] uppercase tracking-[0.2em] text-[#2b180d] block mb-2">
+            Free Consultation &amp; Trial
+          </span>
+          <h2 className="font-['Bebas_Neue'] text-[44px] sm:text-[56px] lg:text-[68px] leading-[0.92] text-[#111]">
+            YOUR MUSICAL JOURNEY<br />STARTS HERE.
+          </h2>
+        </div>
+
         <a
-          href="#book"
-          className="inline-flex items-center justify-center h-[58px] px-10 bg-[#090909] text-[#f4f0ea] font-bold text-[14px] rounded hover:opacity-90 transition-opacity shrink-0"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 h-[58px] px-10 bg-[#111] text-[#f4f0ea] font-bold text-[13px] tracking-wider uppercase rounded hover:bg-[#202020] transition-all hover:scale-105 active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#c47f4d] focus-visible:ring-[#111] shadow-2xl shadow-black/30"
         >
-          BOOK A TRIAL ↗
+          <span>BOOK FREE TRIAL VIA WHATSAPP</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </section>
