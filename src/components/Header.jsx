@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
 const navItems = [
@@ -40,6 +40,21 @@ const megaCategories = [
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMegaOpen, setIsMegaOpen] = useState(false)
+  const megaTimer = useRef(null)
+
+  // Bridge: menu tetap muncul selama perpindahan mouse dari nav ke panel mega
+  const openMega = () => {
+    if (megaTimer.current) window.clearTimeout(megaTimer.current)
+    setIsMegaOpen(true)
+  }
+  const scheduleCloseMega = () => {
+    if (megaTimer.current) window.clearTimeout(megaTimer.current)
+    megaTimer.current = window.setTimeout(() => setIsMegaOpen(false), 180)
+  }
+
+  useEffect(() => () => {
+    if (megaTimer.current) window.clearTimeout(megaTimer.current)
+  }, [])
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
@@ -92,12 +107,12 @@ export default function Header() {
           <nav
             className="hidden md:flex items-center gap-7 font-bold text-[12px] text-[#f4f0ea]"
             aria-label="Main Navigation"
-            onMouseLeave={() => setIsMegaOpen(false)}
+            onMouseLeave={scheduleCloseMega}
           >
             {navItems.map((item) => (
               <div
                 key={item.label}
-                onMouseEnter={() => setIsMegaOpen(!!item.mega)}
+                onMouseEnter={() => (item.mega ? openMega : undefined)}
                 className="relative"
               >
                 <NavLink to={item.to} className={linkClass}>
@@ -112,9 +127,15 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             <Link
               to="/book"
-              className="inline-flex items-center justify-center h-[44px] px-7 bg-[#c47f4d] text-[#111] font-bold text-[12px] tracking-wider rounded hover:bg-[#d88f5d] transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d]"
+              className="group inline-flex items-center gap-2 h-[42px] px-6 rounded-[6px] bg-[#c47f4d] text-[#111] font-bold text-[11px] tracking-[0.14em] hover:bg-[#d88f5d] transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:ring-[#c47f4d] shadow-lg shadow-black/40"
             >
-              BOOK A TRIAL
+              <span>BOOK A TRIAL</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
             </Link>
           </div>
 
@@ -140,7 +161,8 @@ export default function Header() {
         {isMegaOpen && (
           <div
             className="absolute left-0 right-0 top-full bg-[#0e0d0d] border-b border-white/[0.08] shadow-2xl shadow-black/60"
-            onMouseEnter={() => setIsMegaOpen(true)}
+            onMouseEnter={openMega}
+            onMouseLeave={scheduleCloseMega}
           >
             <div className="max-w-[1440px] mx-auto px-5 md:px-20 py-8">
               <div className="grid grid-cols-4 gap-5">
@@ -205,9 +227,15 @@ export default function Header() {
             <Link
               to="/book"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center h-[50px] bg-[#c47f4d] text-[#111] font-bold text-[13px] tracking-wider rounded uppercase"
+              className="group w-full inline-flex items-center justify-center gap-2 h-[50px] rounded-[6px] bg-[#c47f4d] text-[#111] font-bold text-[12px] tracking-[0.14em] uppercase shadow-lg shadow-black/40"
             >
-              BOOK A FREE TRIAL ↗
+              <span>BOOK A FREE TRIAL</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
             </Link>
             <p className="text-center text-xs text-[#b5ada4]">
               Bali Rudiment Music &bull; Denpasar, Bali
