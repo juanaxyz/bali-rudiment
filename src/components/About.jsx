@@ -1,53 +1,55 @@
-const pillars = [
-  { title: 'MUSIC', desc: 'Learn your instrument' },
-  { title: 'CREATE', desc: 'Express your ideas' },
-  { title: 'PERFORM', desc: 'Share your talent' },
-]
-
 export default function About() {
+  const pillars = [
+    {
+      num: '01',
+      title: 'FOUNDATION',
+      desc: 'Master the technical fundamentals, ear training, and rudiments of your instrument with structured discipline.',
+    },
+    {
+      num: '02',
+      title: 'EXPRESSION',
+      desc: 'Unlock original songwriting, improvisation, and creative confidence under the guidance of active artists.',
+    },
+    {
+      num: '03',
+      title: 'PERFORMANCE',
+      desc: 'Step out of the practice room and onto real stages with regular student recitals and collaborative band shows.',
+    },
+  ]
+
   return (
-    <section className="max-w-[1440px] mx-auto px-5 md:px-20" id="about">
-      <div className="bg-[#191816] rounded-[18px] p-6 sm:p-10">
-        <p className="font-medium text-[16px] sm:text-[20px] leading-relaxed text-[#c47f4d] mb-4 sm:mb-6">
-          ABOUT BALI RUDIMENT
-        </p>
-        <h2 className="font-bold text-[28px] sm:text-[40px] leading-tight text-[#f4f0ea] mb-6 sm:mb-10">
-          A PLACE TO DISCOVER YOUR POTENTIAL.
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-8 sm:mb-10">
-          <div>
-            <p className="font-bold text-[22px] sm:text-[30px] leading-tight text-[#f4f0ea] mb-3">
-              More than just music lessons.
-            </p>
-            <p className="text-[16px] sm:text-[23px] leading-relaxed text-[#b5ada4]">
-              We believe music is a journey of creativity, confidence, and self-expression.
-            </p>
-          </div>
-          <div>
-            <p className="text-[16px] sm:text-[23px] leading-relaxed text-[#b5ada4]">
-              At Bali Rudiment, students are encouraged to explore their talents, develop their skills, and express themselves through music and performing arts.
-            </p>
-            <a href="#about" className="inline-block mt-4 font-medium text-[16px] sm:text-[23px] text-[#c47f4d] hover:underline">
-              DISCOVER OUR STORY ↗️
-            </a>
-          </div>
+    <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-20 md:py-28" id="about">
+      {/* Manifesto Headline & Core Purpose */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-16 md:mb-20">
+        <div className="lg:col-span-7">
+          <h2 className="font-['Bebas_Neue'] text-[48px] sm:text-[64px] lg:text-[76px] leading-[0.92] text-[#f4f0ea] tracking-tight">
+            MORE THAN LESSONS.<br />
+            <span className="text-[#c47f4d]">WE BUILD ARTISTS.</span>
+          </h2>
         </div>
 
-        <div className="h-px bg-[#50483f] my-6 sm:my-8" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-2">
-          {pillars.map((p) => (
-            <div key={p.title}>
-              <span className="block font-medium text-[24px] sm:text-[33px] text-[#c47f4d]">
-                {p.title}
-              </span>
-              <span className="block text-[16px] sm:text-[24px] text-[#b5ada4] mt-1">
-                {p.desc}
-              </span>
-            </div>
-          ))}
+        <div className="lg:col-span-5 lg:pt-2">
+          <p className="text-[17px] sm:text-[19px] leading-relaxed text-[#b5ada4]">
+            Bali Rudiment bridges classical discipline with live performance culture. We mentor students of all ages to move past repetitive solitary drills into confident stage presence, musical collaboration, and genuine creative expression.
+          </p>
         </div>
+      </div>
+
+      {/* 3 Distilled Pillars */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-8 border-t border-[#393633]">
+        {pillars.map((pillar) => (
+          <div key={pillar.num} className="flex flex-col">
+            <span className="font-['Bebas_Neue'] text-[24px] text-[#c47f4d] mb-2 tracking-wider">
+              {pillar.num}
+            </span>
+            <h3 className="font-['Bebas_Neue'] text-[28px] sm:text-[32px] text-[#f4f0ea] leading-none mb-3 tracking-wide">
+              {pillar.title}
+            </h3>
+            <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#b5ada4]">
+              {pillar.desc}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   )
