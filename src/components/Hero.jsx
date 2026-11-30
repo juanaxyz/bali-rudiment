@@ -13,6 +13,8 @@ import {
 // - Staggered column vertical baselines (0px, 36px, -28px, 24px)
 // - Micro-rotations (-1.4deg to +1.5deg) for tactile depth
 // - Asymmetric split translation distances
+// Motion: spring-smoothed scroll parallax; curtain ring staging (inner columns part first,
+// outer wings follow by 110ms); per-segment easing so the hold-glide-hold never steps.
 const columnsData = [
   // Column 1 (Left Outer)
   {
@@ -185,7 +187,7 @@ export default function Hero() {
   // 1. Mouse Spotlight tracking
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
-  const springConfig = { damping: 28, stiffness: 180, mass: 0.6 }
+  const springConfig = { damping: 26, stiffness: 150, mass: 0.8 }
   const spotlightX = useSpring(mouseX, springConfig)
   const spotlightY = useSpring(mouseY, springConfig)
 
@@ -195,19 +197,25 @@ export default function Hero() {
   const smoothNormX = useSpring(normX, springConfig)
   const smoothNormY = useSpring(normY, springConfig)
 
-  // 2. Scroll Parallax
+  // 2. Scroll Parallax — spring-smoothed so scroll-linked motion never steps
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   })
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+    restDelta: 0.001,
+  })
 
-  const scrollCol0 = useTransform(scrollYProgress, [0, 1], [0, -35])
-  const scrollCol1 = useTransform(scrollYProgress, [0, 1], [0, 30])
-  const scrollCol2 = useTransform(scrollYProgress, [0, 1], [0, -35])
-  const scrollCol3 = useTransform(scrollYProgress, [0, 1], [0, 30])
+  const scrollCol0 = useTransform(smoothScroll, [0, 1], [0, -35])
+  const scrollCol1 = useTransform(smoothScroll, [0, 1], [0, 30])
+  const scrollCol2 = useTransform(smoothScroll, [0, 1], [0, -35])
+  const scrollCol3 = useTransform(smoothScroll, [0, 1], [0, 30])
 
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
-  const heroY = useTransform(scrollYProgress, [0, 0.65], [0, -40])
+  const heroOpacity = useTransform(smoothScroll, [0, 0.65], [1, 0])
+  const heroY = useTransform(smoothScroll, [0, 0.65], [0, -40])
 
   // Mouse parallax across 4 columns
   const col0MouseX = useTransform(smoothNormX, [-1, 1], [9, -9])
@@ -326,7 +334,13 @@ export default function Hero() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              type: 'spring',
+              stiffness: 130,
+              damping: 18,
+              mass: 0.7,
+              delay: 0.3,
+            }}
             className="flex items-center justify-center gap-3 mb-5"
           >
             <span className="h-px w-10 bg-[#c47f4d]/55" aria-hidden="true" />
@@ -344,9 +358,9 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.85,
-                  delay: 0.45,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.7,
+                  delay: 0.42,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
               >
                 FIND YOUR
@@ -359,9 +373,9 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.85,
-                  delay: 0.55,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.7,
+                  delay: 0.5,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
               >
                 RHYTHM.
@@ -374,9 +388,11 @@ export default function Hero() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.7,
-              delay: 0.7,
-              ease: [0.22, 1, 0.36, 1],
+              type: 'spring',
+              stiffness: 110,
+              damping: 16,
+              mass: 0.8,
+              delay: 0.62,
             }}
             className="text-[16px] sm:text-[19px] lg:text-[21px] leading-relaxed text-[#b5ada4] mt-5 max-w-[600px]"
           >
@@ -388,9 +404,11 @@ export default function Hero() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.7,
-              delay: 0.85,
-              ease: [0.22, 1, 0.36, 1],
+              type: 'spring',
+              stiffness: 120,
+              damping: 17,
+              mass: 0.8,
+              delay: 0.74,
             }}
             className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
           >
@@ -452,63 +470,73 @@ export default function Hero() {
               }
         }
         transition={{
-          duration: 1.4,
-          times: [0, 0.15, 0.4, 1],
-          ease: [0.22, 1, 0.36, 1],
+          duration: 1.5,
+          times: [0, 0.16, 0.45, 1],
+          ease: [
+            [0.16, 1, 0.3, 1],
+            'linear',
+            'linear',
+          ],
         }}
         className="absolute inset-0 z-[10] pointer-events-none flex items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)]"
       >
         <div className="flex justify-center items-center gap-3 sm:gap-4 lg:gap-5 w-full max-w-[1580px] px-2 sm:px-4 h-full pointer-events-none">
-          {columnsData.map((col, idx) => (
+          {columnsData.map((col, idx) => {
+          // Curtain ring staging: inner columns part first, outer wings follow by 110ms
+          const splitDelay = idx === 1 || idx === 2 ? 0 : 0.11
+          return (
+          <motion.div
+            key={col.colIdx}
+            style={{
+              y: shouldReduceMotion ? 0 : columnParallax[idx].scrollY,
+              x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[idx].mouseX,
+            }}
+            className={`flex flex-col items-center gap-3 sm:gap-4 lg:gap-5 flex-1 min-w-[150px] max-w-[370px] h-full justify-center pointer-events-none ${col.offsetY}`}
+          >
+            {/* TOP GROUP: 2 cards stacked (peeking bleed + main card) */}
             <motion.div
-              key={col.colIdx}
-              style={{
-                y: shouldReduceMotion ? 0 : columnParallax[idx].scrollY,
-                x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[idx].mouseX,
+              initial={shouldReduceMotion ? { y: 0 } : { y: 0 }}
+              animate={
+                shouldReduceMotion
+                  ? { y: 0 }
+                  : {
+                      y: [0, 0, col.splitTop, col.splitTop],
+                    }
+              }
+              transition={{
+                duration: 1.5,
+                times: [0, 0.18, 0.62, 1],
+                ease: ['linear', [0.87, 0, 0.13, 1], 'linear'],
+                delay: splitDelay,
               }}
-              className={`flex flex-col items-center gap-3 sm:gap-4 lg:gap-5 flex-1 min-w-[150px] max-w-[370px] h-full justify-center pointer-events-none ${col.offsetY}`}
+              className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
             >
-              {/* TOP GROUP: 2 cards stacked (peeking bleed + main card) */}
-              <motion.div
-                initial={shouldReduceMotion ? { y: 0 } : { y: 0 }}
-                animate={
-                  shouldReduceMotion
-                    ? { y: 0 }
-                    : {
-                        y: [0, 0, col.splitTop, col.splitTop],
-                      }
-                }
-                transition={{
-                  duration: 1.4,
-                  times: [0, 0.25, 0.6, 1],
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
-              >
-                {col.topGroup.map((card) => renderCard(card))}
-              </motion.div>
-
-              {/* BOTTOM GROUP: 2 cards stacked (main card + peeking bleed) */}
-              <motion.div
-                initial={shouldReduceMotion ? { y: 0 } : { y: 0 }}
-                animate={
-                  shouldReduceMotion
-                    ? { y: 0 }
-                    : {
-                        y: [0, 0, col.splitBottom, col.splitBottom],
-                      }
-                }
-                transition={{
-                  duration: 1.4,
-                  times: [0, 0.25, 0.6, 1],
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
-              >
-                {col.bottomGroup.map((card) => renderCard(card))}
-              </motion.div>
+              {col.topGroup.map((card) => renderCard(card))}
             </motion.div>
-          ))}
+
+            {/* BOTTOM GROUP: 2 cards stacked (main card + peeking bleed) */}
+            <motion.div
+              initial={shouldReduceMotion ? { y: 0 } : { y: 0 }}
+              animate={
+                shouldReduceMotion
+                  ? { y: 0 }
+                  : {
+                      y: [0, 0, col.splitBottom, col.splitBottom],
+                    }
+              }
+              transition={{
+                duration: 1.5,
+                times: [0, 0.18, 0.62, 1],
+                ease: ['linear', [0.87, 0, 0.13, 1], 'linear'],
+                delay: splitDelay,
+              }}
+              className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
+            >
+              {col.bottomGroup.map((card) => renderCard(card))}
+            </motion.div>
+          </motion.div>
+          )
+        })}
         </div>
       </motion.div>
     </section>
