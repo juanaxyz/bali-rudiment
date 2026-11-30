@@ -25,14 +25,15 @@ const branches = [
   },
 ]
 
-export default function Locations() {
+export default function Locations({ showHeading = true }) {
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-16 md:py-24" id="locations">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-14 gap-4">
-        <div>
-          <p className="font-bold text-[11px] text-[#c47f4d] tracking-[0.2em] uppercase mb-2">
-            Studio Studios &amp; Locations
-          </p>
+      {showHeading && (
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-14 gap-4">
+          <div>
+            <p className="font-bold text-[11px] text-[#c47f4d] tracking-[0.2em] uppercase mb-2">
+              Studios &amp; Locations
+            </p>
           <h2 className="font-['Bebas_Neue'] text-[40px] sm:text-[50px] lg:text-[58px] leading-[0.95] text-[#f4f0ea]">
             FIND US IN BALI.
           </h2>
@@ -41,6 +42,7 @@ export default function Locations() {
           Soundproofed, acoustically treated studios equipped with professional instruments across Bali.
         </p>
       </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         {branches.map((b) => (

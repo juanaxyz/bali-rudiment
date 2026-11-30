@@ -28,10 +28,11 @@ const plans = [
   },
 ]
 
-export default function Pricing() {
+export default function Pricing({ showHeading = true }) {
   const shouldReduceMotion = useReducedMotion()
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-16 md:py-24" id="pricing">
+      {showHeading && (
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-14 gap-4">
         <div>
           <p className="font-bold text-[11px] text-[#c47f4d] tracking-[0.2em] uppercase mb-2">
@@ -45,6 +46,7 @@ export default function Pricing() {
           Transparent learning pathways designed for individual growth, group collaboration, and technical mastery.
         </p>
       </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         {plans.map((p) => (

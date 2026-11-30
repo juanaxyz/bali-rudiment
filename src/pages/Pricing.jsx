@@ -56,7 +56,7 @@ export default function PricingPage() {
       />
 
       <div className="pt-12 md:pt-16">
-        <PricingTable />
+        <PricingTable showHeading={false} />
       </div>
 
       <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">

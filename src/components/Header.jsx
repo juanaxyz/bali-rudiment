@@ -69,9 +69,20 @@ export default function Header() {
       }
     }
 
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setIsMegaOpen(false)
+        setIsMobileMenuOpen(false)
+      }
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('keydown', handleEscape)
     handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('keydown', handleEscape)
+    }
   }, [])
 
   const linkClass = ({ isActive }) =>
@@ -85,7 +96,7 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 bg-[#111]/95 backdrop-blur-md h-[80px] md:h-[88px] w-full border-b border-white/[0.08] transition-all duration-500 ease-in-out ${
           isVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto'
-            : '-translate-y-full opacity-0 pointer-events-none'
+            : '-translate-y-full opacity-0 pointer-events-none invisible'
         }`}
         aria-hidden={!isVisible}
       >
@@ -117,7 +128,15 @@ export default function Header() {
                 }}
                 className="relative"
               >
-                <NavLink to={item.to} className={linkClass}>
+                <NavLink
+                  to={item.to}
+                  className={linkClass}
+                  aria-expanded={item.mega ? isMegaOpen : undefined}
+                  onFocus={() => {
+                    if (item.mega) openMega()
+                  }}
+                  onBlur={item.mega ? scheduleCloseMega : undefined}
+                >
                   <span>{item.label}</span>
                   <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#c47f4d] transition-all duration-300 group-hover:w-full" />
                 </NavLink>
@@ -159,13 +178,16 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Programs mega menu */}
-        {isMegaOpen && (
-          <div
-            className="absolute left-0 right-0 top-full bg-[#0e0d0d] border-b border-white/[0.08] shadow-2xl shadow-black/60"
-            onMouseEnter={openMega}
-            onMouseLeave={scheduleCloseMega}
-          >
+        {/* Programs mega menu — selalu dirender, hidden saat tertutup (keyboard/AT dapat mengakses saat fokus) */}
+        <div
+          className={`absolute left-0 right-0 top-full bg-[#0e0d0d] border-b border-white/[0.08] shadow-2xl shadow-black/60 ${
+            isMegaOpen ? '' : 'hidden'
+          }`}
+          onMouseEnter={openMega}
+          onMouseLeave={scheduleCloseMega}
+          onFocus={openMega}
+          onBlur={scheduleCloseMega}
+        >
             <div className="max-w-[1440px] mx-auto px-5 md:px-20 py-8">
               <div className="grid grid-cols-4 gap-5">
                 {megaCategories.map((c) => (
@@ -200,8 +222,7 @@ export default function Header() {
                 <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
-          </div>
-        )}
+        </div>
       </header>
 
       {/* Mobile Drawer Navigation */}
