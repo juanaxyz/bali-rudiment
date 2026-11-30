@@ -8,86 +8,112 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 
-// 4 Columns matching the exact layout in Image 1 (hero-load-animation.framer.website)
-// Each column has 4 cards (16 total):
-// - Top Group: [peeking bleed card, main top card]
-// - Bottom Group: [main bottom card, peeking bleed card]
-// At 0%: empty screen (opacity 0)
-// At 10%-35%: fully populated grid with uniform ~20px gap (Image 1)
-// At 35%-68%: Top group slides UP (-250px), Bottom group slides DOWN (+250px)
-// At 68%-100%: Center opening clears completely, headline reveals
+// 4 Columns with organic asymmetry matching real editorial contact prints & Image 1:
+// - Varied aspect ratios (square 1:1, tall portrait 3:4, wide 16:9, classic 4:3 & 16/11)
+// - Staggered column vertical baselines (0px, 36px, -28px, 24px)
+// - Micro-rotations (-1.4deg to +1.5deg) for tactile depth
+// - Asymmetric split translation distances
 const columnsData = [
   // Column 1 (Left Outer)
   {
     colIdx: 0,
+    offsetY: 'mt-0',
+    splitTop: -230,
+    splitBottom: 235,
     topGroup: [
       {
         src: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=600&q=80',
         alt: 'Drumkit overhead rehearsal',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[4/3]',
+        rotate: -1.2,
+        delay: 0.06,
       },
       {
         src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
         alt: 'Live drum solo performance',
         aspect: 'aspect-[16/11]',
+        rotate: 0.8,
+        delay: 0.16,
       },
     ],
     bottomGroup: [
       {
         src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
         alt: 'Concert stage illumination',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[1/1]',
+        rotate: -0.6,
+        delay: 0.12,
       },
       {
         src: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
         alt: 'Acoustic guitar fingerstyle',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[16/10]',
+        rotate: 1.0,
+        delay: 0.22,
       },
     ],
     parallaxSpeed: -35,
   },
-  // Column 2 (Left Inner)
+  // Column 2 (Left Inner - staggered down)
   {
     colIdx: 1,
+    offsetY: 'mt-7 sm:mt-9',
+    splitTop: -275,
+    splitBottom: 280,
     topGroup: [
       {
         src: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80',
         alt: 'Synthesizer console production',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[16/9]',
+        rotate: 1.2,
+        delay: 0.14,
       },
       {
         src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
         alt: 'Contemporary dance stage',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[4/3]',
+        rotate: -1.4,
+        delay: 0.08,
       },
     ],
     bottomGroup: [
       {
         src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=600&q=80',
         alt: 'Grand piano practice',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[5/4]',
+        rotate: 0.9,
+        delay: 0.19,
       },
       {
         src: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80',
         alt: 'Festival stage lighting',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[4/3]',
+        rotate: -0.8,
+        delay: 0.26,
       },
     ],
     parallaxSpeed: 30,
   },
-  // Column 3 (Right Inner)
+  // Column 3 (Right Inner - staggered up)
   {
     colIdx: 2,
+    offsetY: '-mt-6 sm:-mt-8',
+    splitTop: -270,
+    splitBottom: 275,
     topGroup: [
       {
         src: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80',
         alt: 'Vocal studio recording mic',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[5/4]',
+        rotate: -0.9,
+        delay: 0.1,
       },
       {
         src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=600&q=80',
         alt: 'Band live sound stage',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[3/4]',
+        rotate: 1.5,
+        delay: 0.2,
       },
     ],
     bottomGroup: [
@@ -95,40 +121,55 @@ const columnsData = [
         src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80',
         alt: 'Sound engineering mixing desk',
         aspect: 'aspect-[16/11]',
+        rotate: -1.1,
+        delay: 0.15,
       },
       {
         src: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80',
         alt: 'Cellist orchestra session',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[1/1]',
+        rotate: 0.7,
+        delay: 0.25,
       },
     ],
     parallaxSpeed: -35,
   },
-  // Column 4 (Right Outer)
+  // Column 4 (Right Outer - staggered down)
   {
     colIdx: 3,
+    offsetY: 'mt-5 sm:mt-6',
+    splitTop: -240,
+    splitBottom: 245,
     topGroup: [
       {
         src: 'https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?auto=format&fit=crop&w=600&q=80',
         alt: 'Electric bass guitarist on stage',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[4/3]',
+        rotate: 1.1,
+        delay: 0.18,
       },
       {
         src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
         alt: 'Youth strings rehearsal',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[16/10]',
+        rotate: -1.3,
+        delay: 0.12,
       },
     ],
     bottomGroup: [
       {
         src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80',
         alt: 'Brass saxophone performance',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[4/3]',
+        rotate: 0.8,
+        delay: 0.22,
       },
       {
         src: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80',
         alt: 'Stage performance lighting',
-        aspect: 'aspect-[16/11]',
+        aspect: 'aspect-[16/9]',
+        rotate: -0.6,
+        delay: 0.28,
       },
     ],
     parallaxSpeed: 30,
@@ -215,20 +256,40 @@ export default function Hero() {
     normY.set((y / rect.height) * 2 - 1)
   }
 
-  // Render individual card inside top or bottom groups
+  // Render individual card with authentic micro-rotation and diverse aspect ratio
   const renderCard = (card) => {
     return (
-      <div
+      <motion.div
         key={card.src}
-        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_12px_36px_rgba(0,0,0,0.85)] shrink-0 transition-transform duration-300 hover:scale-[1.03] hover:border-[#c47f4d]/50`}
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          duration: 0.6,
+          delay: card.delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        whileHover={
+          isInteractive && !shouldReduceMotion
+            ? {
+                scale: 1.04,
+                rotate: 0,
+                borderColor: 'rgba(196, 127, 77, 0.65)',
+                transition: { duration: 0.25 },
+              }
+            : {}
+        }
+        style={{
+          rotate: shouldReduceMotion ? 0 : card.rotate,
+        }}
+        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_12px_36px_rgba(0,0,0,0.85)] shrink-0 transition-all duration-300 pointer-events-auto cursor-pointer`}
       >
         <img
           src={card.src}
           alt={card.alt}
-          className="w-full h-full object-cover select-none"
+          className="w-full h-full object-cover select-none transition-transform duration-500 hover:scale-105"
           loading="eager"
         />
-      </div>
+      </motion.div>
     )
   }
 
@@ -391,7 +452,7 @@ export default function Hero() {
         FOUR-COLUMN FULL-BLEED IMAGE COLLAGE (Matching Image 1):
         - At 0%: opacity 0, scale 0.95
         - At 10%-35%: fully visible grid with 20px uniform gap (Image 1)
-        - At 35%-68%: Top group translates UP (-250px), Bottom group translates DOWN (+250px)
+        - At 35%-68%: Top group translates UP (-splitTop), Bottom group translates DOWN (+splitBottom)
         - At 68%-100%: Center opening cleared, text revealed
       */}
       <motion.div
@@ -419,7 +480,7 @@ export default function Hero() {
                 y: shouldReduceMotion ? 0 : columnParallax[idx].scrollY,
                 x: shouldReduceMotion || !isInteractive ? 0 : columnParallax[idx].mouseX,
               }}
-              className="flex flex-col items-center gap-3 sm:gap-4 lg:gap-5 flex-1 min-w-[150px] max-w-[370px] h-full justify-center pointer-events-none"
+              className={`flex flex-col items-center gap-3 sm:gap-4 lg:gap-5 flex-1 min-w-[150px] max-w-[370px] h-full justify-center pointer-events-none ${col.offsetY}`}
             >
               {/* TOP GROUP: 2 cards stacked (peeking bleed + main card) */}
               <motion.div
@@ -428,7 +489,7 @@ export default function Hero() {
                   shouldReduceMotion
                     ? { y: 0 }
                     : {
-                        y: [0, 0, -250, -250],
+                        y: [0, 0, col.splitTop, col.splitTop],
                       }
                 }
                 transition={{
@@ -448,7 +509,7 @@ export default function Hero() {
                   shouldReduceMotion
                     ? { y: 0 }
                     : {
-                        y: [0, 0, 250, 250],
+                        y: [0, 0, col.splitBottom, col.splitBottom],
                       }
                 }
                 transition={{
