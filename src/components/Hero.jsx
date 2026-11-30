@@ -153,14 +153,20 @@ export default function Hero() {
     checkHover()
     window.addEventListener('resize', checkHover)
 
-    // Interactive state activates at 91-100% of the timeline (~3.7s)
+    // Di awal animasi, kunci scroll agar fokus hanya ke intro animasi Hero
+    window.scrollTo(0, 0)
+    document.body.style.overflow = 'hidden'
+
+    // Interactive state dan scroll diaktifkan setelah animasi intro selesai (~3.7s)
     const timer = setTimeout(() => {
       setIsInteractive(true)
+      document.body.style.overflow = ''
     }, 3700)
 
     return () => {
       window.removeEventListener('resize', checkHover)
       clearTimeout(timer)
+      document.body.style.overflow = ''
     }
   }, [])
 
@@ -251,7 +257,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[820px] lg:h-[900px] xl:h-[940px] bg-[#111] overflow-hidden flex items-center justify-center select-none"
+      className="relative w-full h-screen min-h-screen bg-[#111] overflow-hidden flex items-center justify-center select-none"
       aria-label="Bali Rudiment Hero Section"
     >
       {/* Cursor-Following Orange Spotlight (Active at 91-100%) */}

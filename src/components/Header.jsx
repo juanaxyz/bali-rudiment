@@ -1,4 +1,8 @@
+import { useEffect, useState } from 'react'
+
 export default function Header() {
+  const [isVisible, setIsVisible] = useState(false)
+
   const navItems = [
     { label: 'ABOUT', href: '#about' },
     { label: 'PROGRAMS +', href: '#programs' },
@@ -7,8 +11,27 @@ export default function Header() {
     { label: 'CONTACT', href: '#contact' },
   ]
 
+  useEffect(() => {
+    const handleScroll = () => {
+      // Navbar hanya muncul ketika user scroll melewati section hero
+      const heroThreshold = window.innerHeight * 0.75
+      setIsVisible(window.scrollY > heroThreshold)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 bg-[#111]/95 backdrop-blur-md h-[88px] w-full border-b border-white/[0.05]">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 bg-[#111]/95 backdrop-blur-md h-[88px] w-full border-b border-white/[0.05] transition-all duration-500 ease-in-out ${
+        isVisible
+          ? 'translate-y-0 opacity-100 pointer-events-auto'
+          : '-translate-y-full opacity-0 pointer-events-none'
+      }`}
+      aria-hidden={!isVisible}
+    >
       <div className="max-w-[1440px] mx-auto px-5 md:px-20 h-full flex items-center justify-between">
         <a
           href="#"
