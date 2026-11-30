@@ -112,7 +112,9 @@ export default function Header() {
             {navItems.map((item) => (
               <div
                 key={item.label}
-                onMouseEnter={() => (item.mega ? openMega : undefined)}
+                onMouseEnter={() => {
+                  if (item.mega) openMega()
+                }}
                 className="relative"
               >
                 <NavLink to={item.to} className={linkClass}>
