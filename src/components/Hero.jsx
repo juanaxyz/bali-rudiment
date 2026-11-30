@@ -26,14 +26,14 @@ const columnsData = [
         alt: 'Drumkit overhead rehearsal',
         aspect: 'aspect-[4/3]',
         rotate: -1.2,
-        delay: 0.06,
+        delay: 0.03,
       },
       {
         src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
         alt: 'Live drum solo performance',
         aspect: 'aspect-[16/11]',
         rotate: 0.8,
-        delay: 0.16,
+        delay: 0.07,
       },
     ],
     bottomGroup: [
@@ -42,14 +42,14 @@ const columnsData = [
         alt: 'Concert stage illumination',
         aspect: 'aspect-[1/1]',
         rotate: -0.6,
-        delay: 0.12,
+        delay: 0.05,
       },
       {
         src: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
         alt: 'Acoustic guitar fingerstyle',
         aspect: 'aspect-[16/10]',
         rotate: 1.0,
-        delay: 0.22,
+        delay: 0.1,
       },
     ],
     parallaxSpeed: -35,
@@ -62,34 +62,34 @@ const columnsData = [
     splitBottom: 280,
     topGroup: [
       {
-        src: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80',
-        alt: 'Synthesizer console production',
+        src: 'https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=600&q=80',
+        alt: 'Acoustic guitar lesson',
         aspect: 'aspect-[16/9]',
         rotate: 1.2,
-        delay: 0.14,
+        delay: 0.08,
       },
       {
         src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80',
         alt: 'Contemporary dance stage',
         aspect: 'aspect-[4/3]',
         rotate: -1.4,
-        delay: 0.08,
+        delay: 0.04,
       },
     ],
     bottomGroup: [
       {
-        src: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?auto=format&fit=crop&w=600&q=80',
-        alt: 'Grand piano practice',
+        src: 'https://images.unsplash.com/photo-1521302200778-33500795e128?auto=format&fit=crop&w=600&q=80',
+        alt: 'Grand piano keys practice',
         aspect: 'aspect-[5/4]',
         rotate: 0.9,
-        delay: 0.19,
+        delay: 0.09,
       },
       {
-        src: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80',
-        alt: 'Festival stage lighting',
+        src: 'https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?auto=format&fit=crop&w=600&q=80',
+        alt: 'Theatre stage performance',
         aspect: 'aspect-[4/3]',
         rotate: -0.8,
-        delay: 0.26,
+        delay: 0.12,
       },
     ],
     parallaxSpeed: 30,
@@ -106,30 +106,30 @@ const columnsData = [
         alt: 'Vocal studio recording mic',
         aspect: 'aspect-[5/4]',
         rotate: -0.9,
-        delay: 0.1,
+        delay: 0.05,
       },
       {
         src: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=600&q=80',
         alt: 'Band live sound stage',
         aspect: 'aspect-[3/4]',
         rotate: 1.5,
-        delay: 0.2,
+        delay: 0.09,
       },
     ],
     bottomGroup: [
       {
-        src: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80',
-        alt: 'Sound engineering mixing desk',
+        src: 'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?auto=format&fit=crop&w=600&q=80',
+        alt: 'Guitar mentorship session',
         aspect: 'aspect-[16/11]',
         rotate: -1.1,
-        delay: 0.15,
+        delay: 0.08,
       },
       {
         src: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80',
         alt: 'Cellist orchestra session',
         aspect: 'aspect-[1/1]',
         rotate: 0.7,
-        delay: 0.25,
+        delay: 0.11,
       },
     ],
     parallaxSpeed: -35,
@@ -146,14 +146,14 @@ const columnsData = [
         alt: 'Electric bass guitarist on stage',
         aspect: 'aspect-[4/3]',
         rotate: 1.1,
-        delay: 0.18,
+        delay: 0.08,
       },
       {
         src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
         alt: 'Youth strings rehearsal',
         aspect: 'aspect-[16/10]',
         rotate: -1.3,
-        delay: 0.12,
+        delay: 0.06,
       },
     ],
     bottomGroup: [
@@ -162,14 +162,14 @@ const columnsData = [
         alt: 'Brass saxophone performance',
         aspect: 'aspect-[4/3]',
         rotate: 0.8,
-        delay: 0.22,
+        delay: 0.09,
       },
       {
         src: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80',
         alt: 'Stage performance lighting',
         aspect: 'aspect-[16/9]',
         rotate: -0.6,
-        delay: 0.28,
+        delay: 0.12,
       },
     ],
     parallaxSpeed: 30,
@@ -235,7 +235,7 @@ export default function Hero() {
 
     const timer = setTimeout(() => {
       setIsInteractive(true)
-    }, 3600)
+    }, 1400)
 
     return () => {
       window.removeEventListener('resize', checkHover)
@@ -256,40 +256,22 @@ export default function Hero() {
     normY.set((y / rect.height) * 2 - 1)
   }
 
-  // Render individual card with authentic micro-rotation and diverse aspect ratio
+  // Render individual card with authentic micro-rotation and diverse aspect ratio.
+  // Purely decorative collage: no hover, no pointer, no cursor to avoid false affordance.
   const renderCard = (card) => {
     return (
-      <motion.div
+      <div
         key={card.src}
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 0.6,
-          delay: card.delay,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        whileHover={
-          isInteractive && !shouldReduceMotion
-            ? {
-                scale: 1.04,
-                rotate: 0,
-                borderColor: 'rgba(196, 127, 77, 0.65)',
-                transition: { duration: 0.25 },
-              }
-            : {}
-        }
-        style={{
-          rotate: shouldReduceMotion ? 0 : card.rotate,
-        }}
-        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_12px_36px_rgba(0,0,0,0.85)] shrink-0 transition-all duration-300 pointer-events-auto cursor-pointer`}
+        style={shouldReduceMotion ? undefined : { rotate: `${card.rotate}deg` }}
+        className={`w-full ${card.aspect} rounded-2xl overflow-hidden border border-white/10 bg-[#1c1c1c] shadow-[0_12px_36px_rgba(0,0,0,0.85)] shrink-0 pointer-events-none select-none`}
       >
         <img
           src={card.src}
           alt={card.alt}
-          className="w-full h-full object-cover select-none transition-transform duration-500 hover:scale-105"
+          className="w-full h-full object-cover select-none"
           loading="eager"
         />
-      </motion.div>
+      </div>
     )
   }
 
@@ -297,7 +279,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full h-screen min-h-screen bg-[#111] overflow-hidden flex items-center justify-center select-none"
+      className="relative w-full h-svh min-h-svh bg-[#111] overflow-hidden flex items-center justify-center select-none"
       aria-label="Bali Rudiment Hero Section"
     >
       {/* Cursor Spotlight */}
@@ -340,15 +322,19 @@ export default function Hero() {
         className="absolute inset-0 z-[30] flex items-center justify-center pointer-events-none"
       >
         <div className="max-w-[820px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
-          {/* Eyebrow: reveals at 68% */}
-          <motion.p
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+          {/* Eyebrow: restyled as rule-line label (not tracked-caps chip) */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.3, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold text-[11px] sm:text-[13px] tracking-[0.24em] text-[#c47f4d] uppercase mb-4"
+            transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center justify-center gap-3 mb-5"
           >
-            Music &bull; Movement &bull; Performance
-          </motion.p>
+            <span className="h-px w-10 bg-[#c47f4d]/55" aria-hidden="true" />
+            <span className="text-[11px] sm:text-[12px] tracking-[0.42em] text-[#b5ada4] uppercase">
+              Music &nbsp;Movement &nbsp;Performance
+            </span>
+            <span className="h-px w-10 bg-[#c47f4d]/55" aria-hidden="true" />
+          </motion.div>
 
           {/* Headline Reveal */}
           <h1 className="font-['Bebas_Neue'] text-[68px] sm:text-[92px] lg:text-[116px] leading-[0.92] tracking-tight">
@@ -359,7 +345,7 @@ export default function Hero() {
                 animate={{ y: '0%' }}
                 transition={{
                   duration: 0.85,
-                  delay: 2.4,
+                  delay: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -374,7 +360,7 @@ export default function Hero() {
                 animate={{ y: '0%' }}
                 transition={{
                   duration: 0.85,
-                  delay: 2.55,
+                  delay: 0.55,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -389,7 +375,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.7,
-              delay: 2.8,
+              delay: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="text-[16px] sm:text-[19px] lg:text-[21px] leading-relaxed text-[#b5ada4] mt-5 max-w-[600px]"
@@ -403,7 +389,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.7,
-              delay: 3.0,
+              delay: 0.85,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
@@ -466,8 +452,8 @@ export default function Hero() {
               }
         }
         transition={{
-          duration: 3.2,
-          times: [0, 0.12, 0.35, 1],
+          duration: 1.4,
+          times: [0, 0.15, 0.4, 1],
           ease: [0.22, 1, 0.36, 1],
         }}
         className="absolute inset-0 z-[10] pointer-events-none flex items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)]"
@@ -493,11 +479,11 @@ export default function Hero() {
                       }
                 }
                 transition={{
-                  duration: 3.2,
-                  times: [0, 0.32, 0.65, 1],
+                  duration: 1.4,
+                  times: [0, 0.25, 0.6, 1],
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-auto"
+                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
               >
                 {col.topGroup.map((card) => renderCard(card))}
               </motion.div>
@@ -513,11 +499,11 @@ export default function Hero() {
                       }
                 }
                 transition={{
-                  duration: 3.2,
-                  times: [0, 0.32, 0.65, 1],
+                  duration: 1.4,
+                  times: [0, 0.25, 0.6, 1],
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-auto"
+                className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
               >
                 {col.bottomGroup.map((card) => renderCard(card))}
               </motion.div>
