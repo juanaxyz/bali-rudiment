@@ -2,6 +2,79 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Teachers from '../components/Teachers'
 import Cta from '../components/Cta'
 
+// Sejarah riil dari owner (dokumen linimasa). Jangan kembalikan ke versi fiktif.
+const timeline = [
+  {
+    years: '2007 — 2011',
+    phase: 'FOUNDATION PHASE',
+    items: [
+      'Founding of Bali Rudiment Drum Course',
+      'First drum method book published',
+      'First drum teaching team formed',
+      'Public classes open from age 3',
+    ],
+  },
+  {
+    years: '2015 — 2018',
+    phase: 'DEVELOPMENT PHASE',
+    items: [
+      'Collaboration with Rockschool London',
+      'Music, curriculum, operations, and management teams formed',
+      'Music curriculum released',
+      'Musical Theater launched & Performing Arts set up (sing, act, dance)',
+      'Franchise system developed',
+    ],
+  },
+  {
+    years: '2019 — 2020',
+    phase: 'EXPANSION PHASE',
+    items: [
+      'First franchise outlet opened in Renon',
+      'Performing Arts & Guitar divisions expanded',
+      'Rebranded to Bali Rudiment Music Course & Performing Arts',
+      'Piano (Classical & Pop), Keyboard, Synthesizer, Vlog & Podcasting divisions',
+      'Online classes launched',
+    ],
+  },
+  {
+    years: '2021 — 2022',
+    phase: 'ACCELERATION PHASE',
+    items: [
+      'Guitar and Vlog & Podcasting divisions launched',
+      'Student mobile app developed',
+      'Violin & children’s Chamber Orchestra set up',
+      'New outlets in Jimbaran & Tabanan',
+    ],
+  },
+  {
+    years: '2023 — 2024',
+    phase: 'INNOVATION PHASE',
+    items: [
+      'Kuta outlet opened',
+      'Vlog & Podcast book published',
+      'Collaboration with brand Musician Buddy',
+      'Guitar & Piano method books published',
+    ],
+  },
+  {
+    years: '2025 — 2026',
+    phase: 'GLOBAL & GROWTH PHASE',
+    items: [
+      '3 students earned full scholarships to Berklee, Boston (USA)',
+      'Partnerships with international education institutions',
+      'Business Development & Marketing team formed',
+      'Singaraja outlet expansion',
+    ],
+  },
+]
+
+const achievements = [
+  { n: '2007', l: 'Founded as a drum course in Bali' },
+  { n: '5', l: 'Outlets across Bali' },
+  { n: '3', l: 'Full scholarships to Berklee, Boston' },
+  { n: '4', l: 'Published method books' },
+]
+
 // Lead dengan Our Story (bukan PageHero) — menghindari duplikasi headline homepage,
 // sekaligus memberi variasi entrance pada halaman ini.
 export default function About() {
@@ -37,18 +110,21 @@ export default function About() {
               </h1>
               <div className="space-y-5 text-[16px] leading-relaxed text-[#b5ada4] max-w-[620px]">
                 <p>
-                  Bali Rudiment began as a small rehearsal room in Denpasar where a handful of
-                  working musicians taught neighborhood kids between gigs. The rule was simple:
-                  lessons only counted if they ended up on a stage.
+                  Bali Rudiment was founded in 2007 as a drum course. It published its first drum
+                  method book, formed its first teaching team, and opened classes to students as
+                  young as three years old.
                 </p>
                 <p>
-                  That studio grew into a performing arts academy across three branches — but the
-                  rule held. Every student, from the youngest toddler to the returning adult,
-                  rehearses toward a real performance in front of a real audience.
+                  What began with drums grew into a full music curriculum — a collaboration with
+                  Rockschool London, the launch of Musical Theater and Performing Arts, and by 2019
+                  a franchise system with its first outlet in Renon. The school rebranded into Bali
+                  Rudiment Music Course &amp; Performing Arts, expanding into piano, guitar,
+                  violin, and a children’s chamber orchestra.
                 </p>
                 <p>
-                  Rudiments — the technical fundamentals — remain the backbone of how we teach.
-                  But discipline without joy produces players, not artists. We build both.
+                  Two decades on, Bali Rudiment runs outlets across Bali, publishes its own method
+                  books, builds tools like a student mobile app — and in 2025 sent three students
+                  to Berklee College of Music in Boston on full scholarship.
                 </p>
               </div>
             </div>
@@ -74,21 +150,61 @@ export default function About() {
         </div>
       </section>
 
+      {/* Timeline */}
+      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20">
+        <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95] mb-10 md:mb-14">
+          TWO DECADES IN THE MAKING
+        </h2>
+        <ol className="relative border-l border-[#393633] pl-8 md:pl-14 space-y-10 md:space-y-14">
+          {timeline.map((t, i) => (
+            <motion.li
+              key={t.phase}
+              initial={shouldReduceMotion ? false : { opacity: 0, x: -16 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+              transition={{ type: 'spring', stiffness: 80, damping: 18, delay: i * 0.05 }}
+              className="relative"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute -left-[38px] md:-left-[62px] top-2 w-[11px] h-[11px] rounded-full bg-[#c47f4d] ring-4 ring-[#111]"
+              />
+              <p className="font-['Bebas_Neue'] text-[18px] md:text-[20px] text-[#c47f4d] tracking-[0.08em] mb-1">
+                {t.years}
+              </p>
+              <h3 className="font-['Bebas_Neue'] text-[22px] md:text-[26px] text-[#f4f0ea] leading-tight mb-3 tracking-wide">
+                {t.phase}
+              </h3>
+              <ul className="space-y-1.5 max-w-[620px]">
+                {t.items.map((it) => (
+                  <li
+                    key={it}
+                    className="flex items-start gap-2.5 text-[14px] md:text-[15px] leading-relaxed text-[#b5ada4]"
+                  >
+                    <span aria-hidden="true" className="text-[#c47f4d] mt-[7px] text-[8px]">
+                      &#9679;
+                    </span>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.li>
+          ))}
+        </ol>
+      </section>
+
       {/* Teachers */}
-      <Teachers />
+      <div className="border-t border-[#393633]">
+        <Teachers />
+      </div>
 
       {/* Achievements */}
-      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20">
+      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">
         <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95] mb-10">
           ACHIEVEMENTS
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            { n: '500+', l: 'Students taught' },
-            { n: '40+', l: 'Annual recitals & showcases' },
-            { n: '3', l: 'Branches across Bali' },
-            { n: '12', l: 'Active touring mentors' },
-          ].map((s) => (
+          {achievements.map((s) => (
             <div
               key={s.l}
               className="bg-[#181818] border border-white/10 rounded-2xl p-6"
@@ -100,9 +216,6 @@ export default function About() {
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-[#8e877e] mt-5">
-          ponytail: illustrative figures — replace with owner-verified numbers before launch.
-        </p>
       </section>
 
       <Cta />

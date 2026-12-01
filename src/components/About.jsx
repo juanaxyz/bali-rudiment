@@ -22,8 +22,9 @@ export default function About() {
 
         <div className="lg:col-span-5 lg:pt-2">
           <p className="text-[17px] sm:text-[19px] leading-relaxed text-[#b5ada4] mb-8">
-            From a Denpasar rehearsal room to three branches across Bali — every lesson we teach
-            rehearses toward a real stage in front of a real audience.
+            Founded in 2007 as a drum course, Bali Rudiment has grown into a music &amp; performing
+            arts academy with five outlets across Bali — and every lesson still rehearses toward
+            a real stage in front of a real audience.
           </p>
           <Link
             to="/about"
