@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 export default function Cta() {
   const shouldReduceMotion = useReducedMotion()
   const whatsappUrl =
-    'https://wa.me/6281234567890?text=' +
+    'https://wa.me/6281236438878?text=' +
     encodeURIComponent('Halo Bali Rudiment, saya tertarik untuk mencoba free trial class musik & performing arts.')
 
   return (

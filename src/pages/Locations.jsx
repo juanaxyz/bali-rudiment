@@ -6,33 +6,33 @@ import Cta from '../components/Cta'
 const facilities = [
   {
     name: 'GRAND PIANO HALL',
-    branch: 'Denpasar Central',
+    branch: 'Headquarters',
     desc: 'Acoustically treated recital hall with a maintained grand piano — home base for seasonal recitals.',
   },
   {
     name: 'LIVE REHEARSAL STAGE',
-    branch: 'Canggu Creative Hub',
+    branch: 'Jimbaran',
     desc: 'Full backline, PA, and stage lighting so ensembles rehearse the way they will perform.',
   },
   {
     name: 'VOCAL STAGING BOOTHS',
-    branch: 'Sanur Sound Studio',
+    branch: 'Renon',
     desc: 'Treated booths for projection work, microphone technique, and recording-grade capture.',
   },
   {
     name: 'RECORDING STUDIO',
-    branch: 'Denpasar Central',
+    branch: 'Kuta',
     desc: 'DAW workstation, interface, and monitoring — used in the audio production track and recital archives.',
   },
   {
     name: 'EARLY CHILDHOOD STUDIO',
-    branch: 'Sanur Sound Studio',
+    branch: 'Tabanan',
     desc: 'Soft-floored, instrument-accessible room built for toddler movement and rhythm classes.',
   },
   {
     name: 'DRUM PODS',
-    branch: 'Denpasar Central',
-    desc: 'Four soundproofed pods with full kits, so drummers rehear at volume without bleeding into the hall.',
+    branch: 'Headquarters',
+    desc: 'Four soundproofed pods with full kits, so drummers rehearse at volume without bleeding into the hall.',
   },
 ]
 
@@ -44,7 +44,7 @@ export default function LocationsPage() {
         kicker="Locations"
         title="FIND US IN"
         accent="BALI."
-        subtitle="Three branches, all professionally equipped. Pick the studio closest to you and book a free trial at any of them."
+        subtitle="Six locations across Bali — headquarters in Denpasar plus five branches. Book a free trial at any of them."
       />
 
       <div className="pt-12 md:pt-16">
@@ -75,9 +75,7 @@ export default function LocationsPage() {
             </motion.div>
           ))}
         </div>
-        <p className="text-[11px] text-[#8e877e] mt-5">
-          ponytail: facility list dari homepage — verifikasi dengan owner dan tambahkan foto asli per cabang.
-        </p>
+        {/* ponytail: facility list dari homepage — verifikasi dengan owner dan tambahkan foto asli per cabang. */}
       </section>
 
       <Cta />

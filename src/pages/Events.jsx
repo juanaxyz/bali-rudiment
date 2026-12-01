@@ -11,7 +11,7 @@ const events = [
     title: 'WINTER RECITAL NIGHT',
     date: '12 Dec 2026',
     time: '19:00 WITA',
-    venue: 'Bali Rudiment Hall, Denpasar',
+    venue: 'Bali Rudiment Headquarters, Denpasar',
     desc: 'Solo and ensemble performances across piano, drums, strings, and vocals. Free entry for families.',
   },
   {
@@ -19,7 +19,7 @@ const events = [
     title: 'GROOVE & INDEPENDENCE — DRUM CLINIC',
     date: '19 Dec 2026',
     time: '15:00 WITA',
-    venue: 'Canggu Studio',
+    venue: 'Bali Rudiment Kuta',
     desc: 'Two-hour hands-on clinic with touring drummer on limb independence, dynamics, and pocket.',
   },
   {
@@ -27,7 +27,7 @@ const events = [
     title: 'VOCAL MASTERCLASS WITH GUEST MENTOR',
     date: '09 Jan 2027',
     time: '18:30 WITA',
-    venue: 'Sanur Branch, Studio A',
+    venue: 'Bali Rudiment Renon',
     desc: 'Limited-slot masterclass on projection, breath control, and stage microphone technique.',
   },
   {
@@ -35,7 +35,7 @@ const events = [
     title: 'YOUTH BAND SHOWCASE',
     date: '23 Jan 2027',
     time: '19:30 WITA',
-    venue: 'Community Stage, Denpasar',
+    venue: 'Bali Rudiment Jimbaran',
     desc: 'Four student bands debut their sets — rock, pop, and fusion cohorts from the ensemble track.',
   },
 ]

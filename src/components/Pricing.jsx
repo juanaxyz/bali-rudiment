@@ -119,10 +119,7 @@ export default function Pricing({ showHeading = true }) {
       </div>
 
       <div className="h-px bg-[#393633] mt-16 md:mt-24" />
-
-      <p className="text-[11px] text-[#8e877e] mt-5">
-        ponytail: illustrative rates — replace with owner-confirmed pricing before launch.
-      </p>
+      {/* ponytail: illustrative rates — replace with owner-confirmed pricing before launch. */}
     </section>
   )
 }

@@ -10,7 +10,14 @@ const programs = [
   'Early Childhood Movement',
 ]
 
-const branches = ['Denpasar Central', 'Canggu Creative Hub', 'Sanur Sound Studio']
+const branches = [
+  'Headquarters (Denpasar)',
+  'Renon',
+  'Jimbaran',
+  'Kuta',
+  'Tabanan',
+  'Singaraja',
+]
 
 export default function Book() {
   const shouldReduceMotion = useReducedMotion()
@@ -60,7 +67,7 @@ export default function Book() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="https://wa.me/6281234567890"
+                  href="https://wa.me/6281236438878"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center h-[48px] px-7 bg-[#c47f4d] text-[#111] font-bold text-[12px] tracking-wider rounded hover:bg-[#d88f5d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818] focus-visible:ring-[#c47f4d]"

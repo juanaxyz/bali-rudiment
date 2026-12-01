@@ -1,27 +1,47 @@
+// Data outlet asli dari owner (Juni 2026). Jam operasional belum diberikan —
+// jangan tambahkan jam fake.
 const branches = [
   {
-    name: 'DENPASAR CENTRAL ACADEMY',
-    area: 'Denpasar City',
-    address: 'Jl. Teuku Umar No. 88, Denpasar Barat',
-    features: 'Main Grand Piano Hall, 4 Drum Pods, Digital Recording Studio',
-    hours: 'Mon – Sat: 09:00 – 20:00',
-    mapsUrl: 'https://maps.google.com/?q=Denpasar+Bali',
+    name: 'BALI RUDIMENT HEADQUARTERS',
+    area: 'Gatot Subroto Barat · Denpasar',
+    address: 'Jl. Lc Penamparan Indah IIIA No.1, Padangsambian, Denpasar Barat, Bali 80118',
+    phone: '+62 8180-5523-125',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Headquarters+Jl+Lc+Penamparan+Indah+IIIA+Denpasar',
   },
   {
-    name: 'CANGGU CREATIVE HUB',
-    area: 'Badung / Canggu',
-    address: 'Jl. Pantai Batu Bolong No. 42, Canggu',
-    features: 'Live Rehearsal Stage, Youth Ensemble Space, Acoustic Lounge',
-    hours: 'Mon – Sun: 10:00 – 21:00',
-    mapsUrl: 'https://maps.google.com/?q=Canggu+Bali',
+    name: 'BALI RUDIMENT RENON',
+    area: 'Renon · Denpasar Selatan',
+    address: 'Jl. Drupadi No.31, Renon, Denpasar Selatan, Kota Denpasar, Bali 80234',
+    phone: '+62 878-8780-7172',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Renon+Jl+Drupadi+31',
   },
   {
-    name: 'SANUR SOUND STUDIO',
-    area: 'Denpasar Selatan / Sanur',
-    address: 'Jl. Danau Tamblingan No. 115, Sanur',
-    features: 'Vocal Staging Booths, Strings Ensemble, Early Childhood Studio',
-    hours: 'Tue – Sun: 09:00 – 19:00',
-    mapsUrl: 'https://maps.google.com/?q=Sanur+Bali',
+    name: 'BALI RUDIMENT JIMBARAN',
+    area: 'Taman Griya · Kuta Selatan',
+    address: 'Jl. Danau Tamblingan Raya No.1, Taman Griya, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361',
+    phone: '+62 819-4900-1630',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Jimbaran+Jl+Danau+Tamblingan+Raya+1',
+  },
+  {
+    name: 'BALI RUDIMENT KUTA',
+    area: 'Kuta · Badung',
+    address: 'Jl. Kauripan, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361',
+    phone: '+62 819-1537-9999',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Kuta+Jl+Kauripan',
+  },
+  {
+    name: 'BALI RUDIMENT TABANAN',
+    area: 'Dajan Peken · Tabanan',
+    address: 'Jl. Diponegoro No.47, Dajan Peken, Kec. Tabanan, Kabupaten Tabanan, Bali 82121',
+    phone: '+62 817-4148-889',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Tabanan+Jl+Diponegoro+47',
+  },
+  {
+    name: 'BALI RUDIMENT SINGARAJA',
+    area: 'Buleleng',
+    address: 'Jl. Gunung Rinjani No.4, Kec. Buleleng, Kab. Buleleng, Bali 81117',
+    phone: '+62 877-9185-5060',
+    mapsUrl: 'https://maps.google.com/?q=Bali+Rudiment+Singaraja+Jl+Gunung+Rinjani+4',
   },
 ]
 
@@ -39,12 +59,12 @@ export default function Locations({ showHeading = true }) {
           </h2>
         </div>
         <p className="text-[#b5ada4] text-sm md:text-base max-w-[420px]">
-          Soundproofed, acoustically treated studios equipped with professional instruments across Bali.
+          Six locations across Bali — headquarters in Denpasar plus five branches. Book a free trial at any of them.
         </p>
       </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {branches.map((b) => (
           <div
             key={b.name}
@@ -54,19 +74,19 @@ export default function Locations({ showHeading = true }) {
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#c47f4d] block mb-2">
                 {b.area}
               </span>
-              <h3 className="font-['Bebas_Neue'] text-[24px] sm:text-[28px] text-[#f4f0ea] leading-tight mb-3 tracking-wide">
+              <h3 className="font-['Bebas_Neue'] text-[22px] sm:text-[24px] text-[#f4f0ea] leading-tight mb-3 tracking-wide">
                 {b.name}
               </h3>
-              <p className="text-[14px] text-[#f4f0ea]/90 mb-3">
+              <p className="text-[13px] text-[#f4f0ea]/90 mb-4 leading-relaxed">
                 {b.address}
               </p>
-              <p className="text-[12px] text-[#b5ada4] leading-relaxed mb-4">
-                {b.features}
-              </p>
-              <div className="flex items-center gap-2 text-xs text-[#8e877e] pt-3 border-t border-white/[0.08]">
-                <span>Hours:</span>
-                <span className="text-[#f4f0ea]/80">{b.hours}</span>
-              </div>
+              <a
+                href={`tel:${b.phone.replace(/[\s-]/g, '')}`}
+                className="flex items-center gap-2 text-[13px] text-[#b5ada4] hover:text-[#f4f0ea] transition-colors pt-3 border-t border-white/[0.08]"
+              >
+                <span className="text-[#c47f4d] font-bold text-[11px] tracking-wider">PHONE</span>
+                <span className="text-[#f4f0ea]/80">{b.phone}</span>
+              </a>
             </div>
 
             <a

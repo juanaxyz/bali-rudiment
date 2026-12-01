@@ -6,10 +6,17 @@ import PageHero from '../components/PageHero'
 const socials = [
   { label: 'Instagram', href: 'https://instagram.com/balirudiment' },
   { label: 'YouTube', href: 'https://youtube.com/@balirudiment' },
-  { label: 'WhatsApp', href: 'https://wa.me/6281234567890' },
+  { label: 'WhatsApp', href: 'https://wa.me/6281236438878' },
 ]
 
-const branches = ['Denpasar Central', 'Canggu Creative Hub', 'Sanur Sound Studio']
+const branches = [
+  'Headquarters (Denpasar)',
+  'Renon',
+  'Jimbaran',
+  'Kuta',
+  'Tabanan',
+  'Singaraja',
+]
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion()
@@ -36,22 +43,21 @@ export default function Contact() {
                 <p>
                   <span className="text-[#c47f4d] font-bold">WhatsApp · </span>
                   <a
-                    href="https://wa.me/6281234567890"
+                    href="https://wa.me/6281236438878"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#f4f0ea] transition-colors underline underline-offset-4 decoration-white/20"
                   >
-                    +62 812-3456-7890
+                    +62 812-3643-8878
                   </a>{' '}
-                  {/* ponytail: placeholder number, confirm with owner */}
                 </p>
                 <p>
                   <span className="text-[#c47f4d] font-bold">Email · </span>
                   <a
-                    href="mailto:hello@balirudiment.com"
+                    href="mailto:marketing@bali-rudiment.com"
                     className="hover:text-[#f4f0ea] transition-colors underline underline-offset-4 decoration-white/20"
                   >
-                    hello@balirudiment.com
+                    marketing@bali-rudiment.com
                   </a>
                 </p>
                 <p>

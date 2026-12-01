@@ -6,7 +6,9 @@ export default function Footer() {
   const socialLinks = [
     { label: 'Instagram', href: 'https://instagram.com/balirudiment' },
     { label: 'YouTube', href: 'https://youtube.com/@balirudiment' },
-    { label: 'WhatsApp', href: 'https://wa.me/6281234567890' },
+    { label: 'WhatsApp', href: 'https://wa.me/6281236438878' },
+    { label: 'Email', href: 'mailto:marketing@bali-rudiment.com' },
+    { label: 'bali-rudiment.com', href: 'https://www.bali-rudiment.com' },
   ]
 
   const navLinks = [
@@ -62,7 +64,7 @@ export default function Footer() {
         </div>
 
         <p className="text-[12px] text-[#8e877e]">
-          &copy; {CURRENT_YEAR} Bali Rudiment &mdash; All rights reserved. Denpasar, Bali.
+          &copy; {CURRENT_YEAR} Bali Rudiment &mdash; Music Course &amp; Performing Arts. Since 2007. Denpasar, Bali.
         </p>
       </div>
     </footer>

@@ -68,9 +68,48 @@ const timeline = [
   },
 ]
 
+// Salinan owner: manfaat belajar musik & cara pengajaran (diterjemahkan ke bahasa site).
+const benefits = [
+  {
+    k: 'Coordination.',
+    d: 'Playing an instrument trains hand–eye coordination that carries into writing, typing, and sport.',
+  },
+  {
+    k: 'Memory.',
+    d: 'Reading and recalling notes at the right moment sharpens memory for everything else.',
+  },
+  {
+    k: 'Less stress.',
+    d: 'Music is genuine relaxation — a counterweight to busy work and study, for adults as much as children.',
+  },
+  {
+    k: 'A life skill.',
+    d: 'Beyond fun, music builds relationships, self-expression, and quality of life.',
+  },
+]
+
+const approach = [
+  {
+    title: 'LEARN WITH US',
+    desc: 'Fun, structured lessons with qualified instructors. You stay comfortable while you focus on real progress — you may be surprised how much you achieve in just a few weeks.',
+  },
+  {
+    title: 'CONCERT PERFORMANCES',
+    desc: 'The stage is yours. Students sharpen their musicianship through real performances in front of the right audience — nerve-wracking, and genuinely fun.',
+  },
+  {
+    title: 'PERIODIC MEETINGS',
+    desc: 'Regular parent–teacher reviews cover each student’s progress, advice, and the next steps in their musical journey.',
+  },
+  {
+    title: 'CERTIFICATION EXAMS',
+    desc: 'Rockschool-aligned exams challenge students to practice with purpose — and reward them with a real sense of achievement.',
+  },
+]
+
 const achievements = [
   { n: '2007', l: 'Founded as a drum course in Bali' },
-  { n: '5', l: 'Outlets across Bali' },
+  { n: '6', l: 'Locations across Bali' },
   { n: '3', l: 'Full scholarships to Berklee, Boston' },
   { n: '4', l: 'Published method books' },
 ]
@@ -131,19 +170,16 @@ export default function About() {
             <div className="lg:col-span-5">
               <div className="bg-[#181818] border border-white/10 rounded-2xl p-8">
                 <h2 className="font-['Bebas_Neue'] text-[26px] text-[#c47f4d] tracking-wide mb-5">
-                  MISI &amp; VISI
+                  WHY LEARN MUSIC
                 </h2>
-                <p className="text-[14px] leading-relaxed text-[#b5ada4] mb-4">
-                  <span className="text-[#f4f0ea] font-bold">Misi — </span>
-                  equip every student with real-world musical proficiency, stage confidence, and
-                  creative expression through conservatory-grade mentorship and mandatory live
-                  performance.
-                </p>
-                <p className="text-[14px] leading-relaxed text-[#b5ada4]">
-                  <span className="text-[#f4f0ea] font-bold">Visi — </span>
-                  a Bali where musical literacy is a birthright of every family, and where the
-                  stage is a classroom the community gathers around.
-                </p>
+                <ul className="space-y-4 text-[14px] leading-relaxed text-[#b5ada4]">
+                  {benefits.map((b) => (
+                    <li key={b.k}>
+                      <span className="text-[#f4f0ea] font-bold">{b.k} </span>
+                      {b.d}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -191,6 +227,30 @@ export default function About() {
             </motion.li>
           ))}
         </ol>
+      </section>
+
+      {/* How we teach — dari copy owner */}
+      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">
+        <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95] mb-10">
+          HOW WE TEACH
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {approach.map((a, i) => (
+            <motion.div
+              key={a.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+              transition={{ type: 'spring', stiffness: 95, damping: 17, delay: i * 0.07 }}
+              className="bg-[#181818] border border-white/10 rounded-2xl p-7"
+            >
+              <h3 className="font-['Bebas_Neue'] text-[20px] text-[#c47f4d] tracking-wide mb-3">
+                {a.title}
+              </h3>
+              <p className="text-[13px] leading-relaxed text-[#b5ada4]">{a.desc}</p>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       {/* Teachers */}
