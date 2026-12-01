@@ -71,19 +71,19 @@ const timeline = [
 // Salinan owner: manfaat belajar musik & cara pengajaran (diterjemahkan ke bahasa site).
 const benefits = [
   {
-    k: 'Coordination.',
+    k: 'Coordination',
     d: 'Playing an instrument trains hand–eye coordination that carries into writing, typing, and sport.',
   },
   {
-    k: 'Memory.',
+    k: 'Memory',
     d: 'Reading and recalling notes at the right moment sharpens memory for everything else.',
   },
   {
-    k: 'Less stress.',
+    k: 'Less stress',
     d: 'Music is genuine relaxation — a counterweight to busy work and study, for adults as much as children.',
   },
   {
-    k: 'A life skill.',
+    k: 'A life skill',
     d: 'Beyond fun, music builds relationships, self-expression, and quality of life.',
   },
 ]
@@ -169,14 +169,22 @@ export default function About() {
             </div>
             <div className="lg:col-span-5">
               <div className="bg-[#181818] border border-white/10 rounded-2xl p-8">
-                <h2 className="font-['Bebas_Neue'] text-[26px] text-[#c47f4d] tracking-wide mb-5">
-                  WHY LEARN MUSIC
-                </h2>
-                <ul className="space-y-4 text-[14px] leading-relaxed text-[#b5ada4]">
+                <div className="flex items-center gap-3.5 mb-7">
+                  <span
+                    aria-hidden="true"
+                    className="block w-[3px] h-[26px] bg-[#c47f4d] shrink-0"
+                  />
+                  <h2 className="font-['Bebas_Neue'] text-[28px] text-[#f4f0ea] tracking-[0.02em] leading-none">
+                    WHY LEARN MUSIC
+                  </h2>
+                </div>
+                <ul className="divide-y divide-white/[0.06]">
                   {benefits.map((b) => (
-                    <li key={b.k}>
-                      <span className="text-[#f4f0ea] font-bold">{b.k} </span>
-                      {b.d}
+                    <li key={b.k} className="py-[18px] first:pt-0 last:pb-0">
+                      <h3 className="font-['Bebas_Neue'] text-[21px] tracking-[0.05em] text-[#c47f4d] leading-none mb-2">
+                        {b.k.toUpperCase()}
+                      </h3>
+                      <p className="text-[14px] leading-relaxed text-[#b5ada4]">{b.d}</p>
                     </li>
                   ))}
                 </ul>
