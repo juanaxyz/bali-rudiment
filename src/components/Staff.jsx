@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { staff, staffTeams } from '../data/staff'
 
@@ -12,9 +12,19 @@ export default function Staff({ team, showHeading = true }) {
   const [filter, setFilter] = useState(team ?? '__all')
   const [openKey, setOpenKey] = useState(null)
 
+  const toggleBtn = useRef(null)
+  const openKeyRef = useRef(null)
+
+  useEffect(() => {
+    openKeyRef.current = openKey
+  }, [openKey])
+
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpenKey(null)
+      if (e.key === 'Escape' && openKeyRef.current !== null) {
+        toggleBtn.current?.focus()
+        setOpenKey(null)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -35,7 +45,10 @@ export default function Staff({ team, showHeading = true }) {
         })),
       ]
 
-  const toggle = (i) => setOpenKey((k) => (k === i ? null : i))
+  const toggle = (i, el) => {
+    toggleBtn.current = el
+    setOpenKey((k) => (k === i ? null : i))
+  }
 
   return (
     <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20" id="staff">
@@ -78,7 +91,7 @@ export default function Staff({ team, showHeading = true }) {
                 }`}
               >
                 <span>{c.label.toUpperCase()}</span>
-                <span className={active ? 'text-[#111]/60' : 'text-[#8e877e]'}>{c.n}</span>
+                <span className={active ? 'text-[#111]' : 'text-[#8e877e]'}>{c.n}</span>
               </button>
             )
           })}
@@ -89,7 +102,7 @@ export default function Staff({ team, showHeading = true }) {
         {list.map((m, i) => {
           const open = openKey === i
           return (
-            <article key={m.name} className="flex flex-col gap-3 min-w-0">
+            <article key={m.name} className="flex flex-col gap-3.5 min-w-0">
               <div className="relative" style={{ perspective: 1200 }}>
                 <motion.div
                   initial={false}
@@ -108,6 +121,7 @@ export default function Staff({ team, showHeading = true }) {
                       src={m.photo}
                       alt={m.name}
                       loading="lazy"
+                      decoding="async"
                       draggable={false}
                       className="absolute inset-0 w-full h-full object-cover select-none"
                     />
@@ -126,7 +140,7 @@ export default function Staff({ team, showHeading = true }) {
                 </motion.div>
                 <button
                   type="button"
-                  onClick={() => toggle(i)}
+                  onClick={(e) => toggle(i, e.currentTarget)}
                   aria-expanded={open}
                   aria-label={`${open ? 'Close' : 'Open'} bio for ${m.name}`}
                   className={`absolute top-3 right-3 z-10 w-9 h-9 rounded-full grid place-items-center bg-[#242321] text-[#f4f0ea] border border-white/10 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] ${
@@ -149,7 +163,7 @@ export default function Staff({ team, showHeading = true }) {
                   <span className="text-[15px] leading-tight text-[#f4f0ea] truncate">
                     {m.name}
                   </span>
-                  <span className="text-[12.5px] text-[#b5ada4] truncate">{m.role}</span>
+                  <span className="text-[13px] text-[#b5ada4] truncate">{m.role}</span>
                 </div>
                 <span className="text-[13px] text-[#8e877e] tabular-nums shrink-0">
                   {pad(i + 1)}
