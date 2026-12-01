@@ -161,11 +161,15 @@ export default function Contact() {
                         className="w-full h-[48px] bg-[#111] border border-white/10 rounded-lg px-3 text-[14px] text-[#f4f0ea] focus:border-[#c47f4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d]/40"
                       >
                         <option>General Inquiry</option>
-                        <option>Instrumental Lessons</option>
-                        <option>Vocal &amp; Performing Arts</option>
-                        <option>Audio Production &amp; Tech</option>
-                        <option>Ensemble &amp; Masterclass</option>
-                        <option>Early Childhood Movement</option>
+                        <option>Private Instrumental Lessons</option>
+                        <option>Vlog &amp; Podcast</option>
+                        <option>Music Production</option>
+                        <option>Music Theory</option>
+                        <option>Dance Like A Star!</option>
+                        <option>Musical Theatre</option>
+                        <option>Teacher Training</option>
+                        <option>Diploma &amp; Masterclass</option>
+                        <option>Special Program (Workshop / Choir / Ensemble / Orchestra)</option>
                         <option>Pricing &amp; Packages</option>
                       </select>
                     </div>

@@ -3,11 +3,15 @@ import { motion, useReducedMotion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 
 const programs = [
-  'Instrumental Lessons',
-  'Vocal & Performing Arts',
-  'Audio Production & Tech',
-  'Ensemble & Masterclass',
-  'Early Childhood Movement',
+  'Private Instrumental Lessons',
+  'Vlog & Podcast',
+  'Music Production',
+  'Music Theory',
+  'Dance Like A Star!',
+  'Musical Theatre',
+  'Teacher Training',
+  'Diploma & Masterclass',
+  'Special Program (Workshop / Choir / Ensemble / Orchestra)',
 ]
 
 const branches = [

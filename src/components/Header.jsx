@@ -12,28 +12,32 @@ const navItems = [
 
 const megaCategories = [
   {
-    name: 'Instrumental Lessons',
-    desc: 'Drums · Piano · Guitar · Strings',
+    name: 'Musical Theatre',
+    desc: 'Sing · Act · Dance',
+    to: '/programs/musical-theatre',
     image:
-      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=70',
+      'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=70',
   },
   {
-    name: 'Vocal & Performing Arts',
-    desc: 'Voice · Movement · Theatre',
+    name: 'Dance Like A Star!',
+    desc: 'Hip Hop · Traditional',
+    to: '/programs/dance-like-a-star',
     image:
       'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=300&q=70',
   },
   {
-    name: 'Audio Production & Tech',
-    desc: 'DAW · Mixing · Sound Design',
+    name: 'Music Production',
+    desc: 'Digital · Studio',
+    to: '/programs/music-production',
     image:
-      'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=300&q=70',
+      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=300&q=70',
   },
   {
-    name: 'Ensemble & Masterclass',
-    desc: 'Bands · Clinics · Recital Prep',
+    name: 'Vlog & Podcast',
+    desc: 'Content · Broadcasting',
+    to: '/programs/vlog-podcast',
     image:
-      'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=300&q=70',
+      'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=300&q=70',
   },
 ]
 
@@ -193,7 +197,7 @@ export default function Header() {
                 {megaCategories.map((c) => (
                   <Link
                     key={c.name}
-                    to="/programs"
+                    to={c.to}
                     className="group block bg-[#181818] border border-white/10 hover:border-[#c47f4d]/40 rounded-xl overflow-hidden transition-colors"
                   >
                     <div className="h-[110px] overflow-hidden bg-[#222]">

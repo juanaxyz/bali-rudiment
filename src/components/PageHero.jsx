@@ -5,6 +5,10 @@ export default function PageHero({ kicker, title, accent, subtitle }) {
   const shouldReduceMotion = useReducedMotion()
   const [first, ...rest] = title.split(' ')
   const tail = rest.join(' ')
+  // ponytail: keep first-word split only for single-prop titles (ProgramDetail);
+  // when accent is given, whole title is line one.
+  const lead = accent ? title : first
+  const second = accent ?? tail
 
   return (
     <section className="pt-[140px] md:pt-[170px] pb-12 md:pb-16 bg-[#111] border-b border-white/[0.06]">
@@ -22,10 +26,10 @@ export default function PageHero({ kicker, title, accent, subtitle }) {
               animate={shouldReduceMotion ? undefined : { y: '0%' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              {first}
+              {lead}
             </motion.span>
           </span>
-          {tail && (
+          {second && (
             <span className="block overflow-hidden py-1">
               <motion.span
                 className="block text-[#c47f4d]"
@@ -33,7 +37,7 @@ export default function PageHero({ kicker, title, accent, subtitle }) {
                 animate={shouldReduceMotion ? undefined : { y: '0%' }}
                 transition={{ duration: 0.7, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
               >
-                {accent ?? tail}
+                {second}
               </motion.span>
             </span>
           )}

@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import About from './pages/About'
 import Programs from './pages/Programs'
+import ProgramDetail from './pages/ProgramDetail'
 import Events from './pages/Events'
 import Locations from './pages/Locations'
 import Pricing from './pages/Pricing'
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/programs" element={<Programs />} />
+        <Route path="/programs/:slug" element={<ProgramDetail />} />
         <Route path="/events" element={<Events />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/pricing" element={<Pricing />} />

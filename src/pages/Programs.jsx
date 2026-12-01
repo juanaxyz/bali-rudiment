@@ -1,54 +1,8 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 import Cta from '../components/Cta'
-
-// ponytail: kategori sementara dari homepage — ganti begitu owner konfirmasi daftar final.
-const categories = [
-  {
-    name: 'INSTRUMENTAL LESSONS',
-    tag: 'Foundations & Mastery',
-    desc: 'One-on-one training in drums, guitar, piano, violin, and bass — built around your pace and goals.',
-    levels: ['Beginner', 'Intermediate', 'Advanced'],
-    ages: 'Kids · Youth · Adults',
-    image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'VOCAL & PERFORMING ARTS',
-    tag: 'Stage & Presence',
-    desc: 'Vocal projection, contemporary movement, and musical theatre that turn practice into performance.',
-    levels: ['Beginner', 'Intermediate', 'Advanced'],
-    ages: 'Kids · Youth · Adults',
-    image: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'AUDIO PRODUCTION & TECH',
-    tag: 'Studio & Sound',
-    desc: 'Sound engineering, DAW workflow, beat production, and mixing in our equipped studio.',
-    levels: ['Intermediate', 'Advanced'],
-    ages: 'Youth · Adults',
-    image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'ENSEMBLE & MASTERCLASS',
-    tag: 'Collaboration',
-    desc: 'Band bootcamps, guest artist clinics, and intensive recital prep with touring mentors.',
-    levels: ['Intermediate', 'Advanced'],
-    ages: 'Youth · Adults',
-    image: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'EARLY CHILDHOOD MOVEMENT',
-    tag: 'Early Years',
-    desc: 'Rhythm games, movement, and playful ear training for our youngest musicians.',
-    levels: ['Beginner'],
-    ages: 'Toddlers · Ages 3–6',
-    image: 'https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?auto=format&fit=crop&w=900&q=80',
-  },
-]
-
-const ageFilters = ['All Ages', 'Toddlers', 'Kids', 'Youth', 'Adults']
+import { corePrograms, specialPrograms } from '../data/programs'
 
 const faqs = [
   {
@@ -64,68 +18,46 @@ const faqs = [
     a: 'Most students are stage-ready for a showcase within 2–3 terms. Ensemble members perform each season; solo spots depend on readiness, not seniority.',
   },
   {
-    q: 'Are trial classes really free?',
-    a: 'Yes. One 30-minute trial per program, at any branch, with no obligation. Bring your questions — the session is as much for you to evaluate us as the reverse.',
+    q: 'Are the special programs really free?',
+    a: 'Yes. Music Workshop, Choir, Percussion Ensemble, and Chamber Orchestra are free for every student enrolled at Bali Rudiment — no extra fees, no auditions required to try.',
   },
 ]
 
-function ageMatches(ages, filter) {
-  if (filter === 'All Ages') return true
-  return ages.toLowerCase().includes(filter.toLowerCase())
-}
-
-function Card({ c, i }) {
+function CoreCard({ p, i }) {
   const shouldReduceMotion = useReducedMotion()
+  const to = p.body ? `/programs/${p.slug}` : '/book'
   return (
     <motion.article
       initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{
-        type: 'spring',
-        stiffness: 85,
-        damping: 18,
-        mass: 1,
-        delay: i * 0.07,
-      }}
+      transition={{ type: 'spring', stiffness: 85, damping: 18, delay: i * 0.06 }}
       whileHover={shouldReduceMotion ? undefined : { y: -5 }}
       className="group flex flex-col bg-[#181818] border border-white/10 hover:border-[#c47f4d]/40 rounded-2xl overflow-hidden transition-colors duration-300"
     >
-      <div className="relative h-[200px] overflow-hidden bg-[#222]">
+      <div className="relative h-[180px] overflow-hidden bg-[#222]">
         <img
-          src={c.image}
-          alt={c.name}
+          src={p.image}
+          alt={p.name}
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <span className="absolute top-4 left-4 text-[10px] tracking-wider uppercase font-semibold text-[#111] bg-[#c47f4d] px-2.5 py-1 rounded-full">
-          {c.tag}
+          {p.tagline}
         </span>
       </div>
 
       <div className="flex flex-col flex-1 p-6">
         <h3 className="font-['Bebas_Neue'] text-[24px] text-[#f4f0ea] leading-tight mb-2 tracking-wide group-hover:text-[#c47f4d] transition-colors">
-          {c.name}
+          {p.name}
         </h3>
-        <p className="text-[14px] leading-relaxed text-[#b5ada4] mb-4">{c.desc}</p>
-
-        <div className="flex flex-wrap gap-1.5 mb-3">
-          {c.levels.map((lvl) => (
-            <span
-              key={lvl}
-              className="text-[11px] text-[#8e877e] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.05]"
-            >
-              {lvl}
-            </span>
-          ))}
-        </div>
-        <p className="text-[11px] text-[#c47f4d] tracking-wider uppercase mb-5">{c.ages}</p>
+        <p className="text-[14px] leading-relaxed text-[#b5ada4] mb-5">{p.blurb}</p>
 
         <Link
-          to="/book"
+          to={to}
           className="mt-auto inline-flex items-center gap-1.5 font-bold text-[12px] tracking-wider text-[#c47f4d] group-hover:text-[#d88f5d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
         >
-          <span>BOOK THIS PROGRAM</span>
+          <span>{p.body ? 'READ MORE' : 'BOOK THIS PROGRAM'}</span>
           <span aria-hidden="true">&rarr;</span>
         </Link>
       </div>
@@ -133,95 +65,135 @@ function Card({ c, i }) {
   )
 }
 
-export default function Programs() {
+function SpecialCard({ p, i }) {
   const shouldReduceMotion = useReducedMotion()
-  const [filter, setFilter] = useState('All Ages')
-  const visible = categories.filter((c) => ageMatches(c.ages, filter))
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      transition={{ type: 'spring', stiffness: 85, damping: 18, delay: i * 0.07 }}
+      className="group flex flex-col bg-[#181818] border border-white/10 hover:border-[#c47f4d]/40 rounded-2xl p-7 transition-colors duration-300"
+    >
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <h3 className="font-['Bebas_Neue'] text-[24px] text-[#f4f0ea] leading-none tracking-wide group-hover:text-[#c47f4d] transition-colors">
+          {p.name}
+        </h3>
+        <span className="text-[9px] font-bold tracking-[0.14em] uppercase text-[#111] bg-[#c47f4d] px-2 py-1 rounded-full shrink-0">
+          Free
+        </span>
+      </div>
+      <p className="text-[14px] leading-relaxed text-[#b5ada4] mb-5">{p.blurb}</p>
+      <Link
+        to={`/programs/${p.slug}`}
+        className="mt-auto inline-flex items-center gap-1.5 font-bold text-[12px] tracking-wider text-[#c47f4d] group-hover:text-[#d88f5d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
+      >
+        <span>READ MORE</span>
+        <span aria-hidden="true">&rarr;</span>
+      </Link>
+    </motion.div>
+  )
+}
 
+export default function Programs() {
   return (
     <main>
       <PageHero
         kicker="Programs"
-        title="FIND YOUR INSTRUMENT."
-        subtitle="Structured tracks for every age, level, and ambition. Start with a free trial — switch tracks whenever your goals change."
+        title="FIND"
+        accent="YOUR CRAFT."
+        subtitle="Beyond private lessons, we run group classes in vlog & podcast, music production, music theory, dance, musical theatre, teacher training, and diploma & masterclass — plus four special programs that are free for every student."
       />
 
+      {/* Intent — dari copy owner */}
       <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20">
-        {/* Filter bar */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-10 md:mb-12">
-          <span className="font-bold text-[11px] text-[#8e877e] tracking-[0.2em] uppercase mr-2">
-            Age:
-          </span>
-          {ageFilters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={`h-[38px] px-4 rounded-full font-bold text-[12px] tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] ${
-                filter === f
-                  ? 'bg-[#c47f4d] text-[#111]'
-                  : 'bg-white/[0.05] text-[#b5ada4] hover:bg-white/[0.1]'
-              }`}
-            >
-              {f.toUpperCase()}
-            </button>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3.5 mb-6">
+              <span
+                aria-hidden="true"
+                className="block w-[3px] h-[28px] bg-[#c47f4d] shrink-0"
+              />
+              <h2 className="font-['Bebas_Neue'] text-[34px] sm:text-[42px] lg:text-[50px] leading-[0.95] text-[#f4f0ea] tracking-tight">
+                THE FASTEST WAY TO LEARN IS TO FOCUS ON ONE THING.
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[16px] leading-relaxed text-[#b5ada4] max-w-[480px]">
+              Our goal is to give students unforgettable experiences and real opportunities in the
+              performing arts. We stay focused on a single craft — music and performing arts —
+              because focus is how learning gets fast. It is what makes us specialists.
+            </p>
+          </div>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visible.map((c, i) => (
-            <Card key={c.name} c={c} i={i} />
-          ))}
-        </div>
-
-        {visible.length === 0 && (
-          <p className="text-[#b5ada4] text-center py-16">
-            No programs match that age group yet — pick another filter above.
-          </p>
-        )}
       </section>
 
-      {/* Learning levels */}
+      {/* Group programs */}
       <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">
         <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95] mb-10">
-          HOW PROGRESS WORKS
+          GROUP CLASSES
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {[
-            {
-              num: '01',
-              title: 'FOUNDATION',
-              desc: 'Technique, ear training, and the rudiments of your instrument — taught with structure, never drudgery.',
-            },
-            {
-              num: '02',
-              title: 'EXPRESSION',
-              desc: 'Improvisation, songwriting, and interpretation. You start speaking in your own musical voice.',
-            },
-            {
-              num: '03',
-              title: 'THE STAGE',
-              desc: 'Ensemble rehearsal turns into recitals, showcases, and band performances in front of real audiences.',
-            },
-          ].map((s, i) => (
-            <motion.div
-              key={s.num}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-              transition={{ type: 'spring', stiffness: 90, damping: 16, delay: i * 0.12 }}
-              className="flex flex-col"
-            >
-              <span className="font-['Bebas_Neue'] text-[24px] text-[#c47f4d] mb-2 tracking-wider">
-                {s.num}
-              </span>
-              <h3 className="font-['Bebas_Neue'] text-[28px] text-[#f4f0ea] leading-none mb-3 tracking-wide">
-                {s.title}
-              </h3>
-              <p className="text-[15px] leading-relaxed text-[#b5ada4]">{s.desc}</p>
-            </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {corePrograms.slice(1).map((p, i) => (
+            <CoreCard key={p.slug} p={p} i={i} />
           ))}
+        </div>
+      </section>
+
+      {/* Special programs — gratis untuk siswa */}
+      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-12 gap-4">
+          <div>
+            <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95]">
+              SPECIAL PROGRAMS
+            </h2>
+            <p className="text-[#c47f4d] font-bold text-[11px] tracking-[0.2em] uppercase mt-3">
+              Free for every student
+            </p>
+          </div>
+          <p className="text-[#b5ada4] text-sm md:text-base max-w-[420px]">
+            Music Workshop introduces instruments and styles, Choir is singing together, Percussion
+            Ensemble is rhythm, and Chamber Orchestra performs the classical repertoire. Free of
+            charge — there is no reason not to join.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {specialPrograms.map((p, i) => (
+            <SpecialCard key={p.slug} p={p} i={i} />
+          ))}
+        </div>
+      </section>
+
+      {/* Private lessons note */}
+      <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 border-t border-[#393633]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+          <div className="lg:col-span-7">
+            <h2 className="font-['Bebas_Neue'] text-[36px] sm:text-[44px] text-[#f4f0ea] leading-[0.95] mb-5">
+              PREFER TO LEARN ONE-ON-ONE?
+            </h2>
+            <p className="text-[16px] leading-relaxed text-[#b5ada4] max-w-[560px] mb-6">
+              Every student also gets private instrumental lessons — drums, piano, guitar, violin,
+              and more — built around your own pace and goals.
+            </p>
+            <Link
+              to="/book"
+              className="inline-flex items-center gap-1.5 font-bold text-[12px] tracking-wider text-[#c47f4d] hover:text-[#d88f5d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm py-1"
+            >
+              <span>BOOK PRIVATE LESSONS</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#222]">
+              <img
+                src={corePrograms[0].image}
+                alt="Private instrumental lessons"
+                loading="lazy"
+                className="w-full h-[220px] object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
