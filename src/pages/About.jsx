@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import Teachers from '../components/Teachers'
+import Staff from '../components/Staff'
 import Cta from '../components/Cta'
 
 // Sejarah riil dari owner (dokumen linimasa). Jangan kembalikan ke versi fiktif.
@@ -261,9 +261,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* Teachers */}
+      {/* Staff — grid 49 staf asli */}
       <div className="border-t border-[#393633]">
-        <Teachers />
+        <Staff />
       </div>
 
       {/* Achievements */}

@@ -3,7 +3,7 @@ import About from '../components/About'
 import Programs from '../components/Programs'
 import WhyUs from '../components/WhyUs'
 import Gallery from '../components/Gallery'
-import Teachers from '../components/Teachers'
+import Staff from '../components/Staff'
 import Pricing from '../components/Pricing'
 import Locations from '../components/Locations'
 import Cta from '../components/Cta'
@@ -16,7 +16,7 @@ export default function Home() {
       <Programs />
       <WhyUs />
       <Gallery />
-      <Teachers />
+      <Staff team="Leadership" />
       <Pricing />
       <Locations />
       <Cta />
