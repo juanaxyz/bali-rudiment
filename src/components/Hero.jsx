@@ -104,7 +104,10 @@ const columnsData = [
   {
     colIdx: 2,
     offsetY: '-mt-6 sm:-mt-8',
-    splitTop: -270,
+    // Travels further than its neighbours: its 3/4 portrait card hangs lowest and
+    // would otherwise rest on top of the eyebrow. -320 keeps ~45px of clear air
+    // above the eyebrow at 1440x900 and more on shorter/narrower viewports.
+    splitTop: -320,
     splitBottom: 275,
     topGroup: [
       {
