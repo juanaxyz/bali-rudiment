@@ -14,7 +14,9 @@ import {
 // - Micro-rotations (-1.4deg to +1.5deg) for tactile depth
 // - Asymmetric split translation distances
 // Motion: spring-smoothed scroll parallax; curtain ring staging (inner columns part first,
-// outer wings follow by 110ms); per-segment easing so the hold-glide-hold never steps.
+// outer wings follow by 140ms). Entrance choreography ~2.7s: grid settles 0–1.7s,
+// curtain glides 1.1–2.5s, headline and CTA settle ~2.6–2.7s. Long S-curve easing keeps
+// the reveal readable instead of snapping.
 const columnsData = [
   // Column 1 (Left Outer)
   {
@@ -243,7 +245,7 @@ export default function Hero() {
 
     const timer = setTimeout(() => {
       setIsInteractive(true)
-    }, 1400)
+    }, 2300)
 
     return () => {
       window.removeEventListener('resize', checkHover)
@@ -295,7 +297,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1.2 }}
           className="absolute pointer-events-none z-[1] rounded-full mix-blend-screen"
           style={{
             width: 380,
@@ -336,10 +338,10 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{
               type: 'spring',
-              stiffness: 130,
-              damping: 18,
-              mass: 0.7,
-              delay: 0.3,
+              stiffness: 90,
+              damping: 20,
+              mass: 0.9,
+              delay: 1.35,
             }}
             className="flex items-center justify-center gap-3 mb-5"
           >
@@ -358,9 +360,9 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.7,
-                  delay: 0.42,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.95,
+                  delay: 1.5,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 FIND YOUR
@@ -373,9 +375,9 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.7,
-                  delay: 0.5,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.95,
+                  delay: 1.64,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 RHYTHM.
@@ -385,14 +387,14 @@ export default function Hero() {
 
           {/* Description */}
           <motion.p
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               type: 'spring',
-              stiffness: 110,
-              damping: 16,
-              mass: 0.8,
-              delay: 0.62,
+              stiffness: 85,
+              damping: 18,
+              mass: 0.9,
+              delay: 1.85,
             }}
             className="text-[16px] sm:text-[19px] lg:text-[21px] leading-relaxed text-[#b5ada4] mt-5 max-w-[600px]"
           >
@@ -401,14 +403,14 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               type: 'spring',
-              stiffness: 120,
-              damping: 17,
-              mass: 0.8,
-              delay: 0.74,
+              stiffness: 90,
+              damping: 18,
+              mass: 0.9,
+              delay: 2.05,
             }}
             className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
           >
@@ -470,8 +472,8 @@ export default function Hero() {
               }
         }
         transition={{
-          duration: 1.5,
-          times: [0, 0.16, 0.45, 1],
+          duration: 1.7,
+          times: [0, 0.3, 0.6, 1],
           ease: [
             [0.16, 1, 0.3, 1],
             'linear',
@@ -482,8 +484,8 @@ export default function Hero() {
       >
         <div className="flex justify-center items-center gap-3 sm:gap-4 lg:gap-5 w-full max-w-[1580px] px-2 sm:px-4 h-full pointer-events-none">
           {columnsData.map((col, idx) => {
-          // Curtain ring staging: inner columns part first, outer wings follow by 110ms
-          const splitDelay = idx === 1 || idx === 2 ? 0 : 0.11
+          // Curtain ring staging: inner columns part first, outer wings follow by 140ms
+          const splitDelay = idx === 1 || idx === 2 ? 0 : 0.14
           return (
           <motion.div
             key={col.colIdx}
@@ -504,10 +506,10 @@ export default function Hero() {
                     }
               }
               transition={{
-                duration: 1.5,
-                times: [0, 0.18, 0.62, 1],
-                ease: ['linear', [0.87, 0, 0.13, 1], 'linear'],
-                delay: splitDelay,
+                duration: 2,
+                times: [0, 0.16, 0.8, 1],
+                ease: ['linear', [0.65, 0, 0.35, 1], 'linear'],
+                delay: 0.75 + splitDelay,
               }}
               className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
             >
@@ -525,10 +527,10 @@ export default function Hero() {
                     }
               }
               transition={{
-                duration: 1.5,
-                times: [0, 0.18, 0.62, 1],
-                ease: ['linear', [0.87, 0, 0.13, 1], 'linear'],
-                delay: splitDelay,
+                duration: 2,
+                times: [0, 0.16, 0.8, 1],
+                ease: ['linear', [0.65, 0, 0.35, 1], 'linear'],
+                delay: 0.75 + splitDelay,
               }}
               className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
             >
