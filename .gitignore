@@ -20,6 +20,11 @@ dist-ssr
 # Test coverage
 coverage
 
+# Local-only project docs & agent artifacts (kept on disk, never committed)
+/docs/
+/AGENTS.md
+/.impeccable/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

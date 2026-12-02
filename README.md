@@ -44,7 +44,6 @@ src/
     ├── programs.js      # Sumber tunggal data program + body detail
     └── staff.js         # 49 staf asli dari situs owner
 public/staff/            # Foto staf (WebP, ~1,2 MB total)
-docs/                    # Sitemap & roadmap
 PRODUCT.md               # Product truth: user, positioning, brand
 ```
 
@@ -94,10 +93,8 @@ Aturan motion utama ada di `src/components/Hero.jsx`: kolase 16 kartu dekoratif 
 
 ## Dokumentasi
 
-- [`docs/sitemap.md`](docs/sitemap.md) — struktur halaman & peta navigasi
-- [`docs/roadmap.md`](docs/roadmap.md) — status pengerjaan, sisa critique, blocker owner
 - [`PRODUCT.md`](PRODUCT.md) — product truth & brand commitments
-- [`AGENTS.md`](AGENTS.md) — konvensi kerja di repo ini
+- Sitemap, roadmap, konvensi agen, dan artefak critique disimpan lokal (tidak dilacak git).
 
 ## Status
 
