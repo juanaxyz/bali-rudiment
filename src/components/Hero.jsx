@@ -14,9 +14,11 @@ import {
 // - Micro-rotations (-1.4deg to +1.5deg) for tactile depth
 // - Asymmetric split translation distances
 // Motion: spring-smoothed scroll parallax; curtain ring staging (inner columns part first,
-// outer wings follow by 140ms). Entrance choreography ~2.7s: grid settles 0–1.7s,
-// curtain glides 1.1–2.5s, headline and CTA settle ~2.6–2.7s. Long S-curve easing keeps
-// the reveal readable instead of snapping.
+// outer wings follow by 120ms). The headline sits BELOW the collage (z-8 vs z-10) so the
+// curtain physically uncovers it instead of the text stacking on top of the photos.
+// Entrance choreography ~2.6s: grid settles 0–1.5s, curtain glides 0.87–2.28s,
+// text emerges from 1.2s, headline and CTA settle ~2.5–2.6s. Long S-curve easing
+// keeps the reveal readable.
 const columnsData = [
   // Column 1 (Left Outer)
   {
@@ -297,7 +299,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.2 }}
+          transition={{ duration: 1.1 }}
           className="absolute pointer-events-none z-[1] rounded-full mix-blend-screen"
           style={{
             width: 380,
@@ -314,24 +316,34 @@ export default function Hero() {
         />
       )}
 
-      {/* Radial Scrim Behind Center Headline */}
+      {/* Radial scrim sits below the text so the headline stays legible on the dark
+          center, but above the page background. The collage (z-10) covers both. */}
       <div
-        className="absolute inset-0 z-[20] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.88)_0%,rgba(17,17,17,0.5)_50%,transparent_82%)]"
+        className="absolute inset-0 z-[5] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.88)_0%,rgba(17,17,17,0.5)_50%,transparent_82%)]"
         aria-hidden="true"
       />
 
       {/* 
-        CENTRAL HERO CONTENT (z-30):
-        - Reveals as Top and Bottom card groups slide away
+        CENTRAL HERO CONTENT (z-8, below the z-10 collage):
+        - Physically covered by the card groups; uncovered as they split apart.
+        - Pointer events stay off until the entrance settles, so the hidden CTA
+          cannot be clicked through the photos.
       */}
       <motion.div
         style={{
           opacity: shouldReduceMotion ? 1 : heroOpacity,
           y: shouldReduceMotion ? 0 : heroY,
         }}
-        className="absolute inset-0 z-[30] flex items-center justify-center pointer-events-none"
+        className="absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"
       >
-        <div className="max-w-[820px] w-full mx-auto px-5 text-center flex flex-col items-center pointer-events-auto">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className={`max-w-[820px] w-full mx-auto px-5 text-center flex flex-col items-center ${
+            shouldReduceMotion || isInteractive ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
           {/* Eyebrow: restyled as rule-line label (not tracked-caps chip) */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
@@ -341,7 +353,7 @@ export default function Hero() {
               stiffness: 90,
               damping: 20,
               mass: 0.9,
-              delay: 1.35,
+              delay: 1.3,
             }}
             className="flex items-center justify-center gap-3 mb-5"
           >
@@ -360,8 +372,8 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.95,
-                  delay: 1.5,
+                  duration: 0.9,
+                  delay: 1.4,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -375,8 +387,8 @@ export default function Hero() {
                 initial={shouldReduceMotion ? { y: 0 } : { y: '115%' }}
                 animate={{ y: '0%' }}
                 transition={{
-                  duration: 0.95,
-                  delay: 1.64,
+                  duration: 0.9,
+                  delay: 1.53,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -394,7 +406,7 @@ export default function Hero() {
               stiffness: 85,
               damping: 18,
               mass: 0.9,
-              delay: 1.85,
+              delay: 1.75,
             }}
             className="text-[16px] sm:text-[19px] lg:text-[21px] leading-relaxed text-[#b5ada4] mt-5 max-w-[600px]"
           >
@@ -410,7 +422,7 @@ export default function Hero() {
               stiffness: 90,
               damping: 18,
               mass: 0.9,
-              delay: 2.05,
+              delay: 1.95,
             }}
             className="flex flex-wrap items-center justify-center gap-4 mt-8 sm:mt-10"
           >
@@ -451,7 +463,7 @@ export default function Hero() {
               EXPLORE PROGRAMS
             </motion.a>
           </motion.div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* 
@@ -472,7 +484,7 @@ export default function Hero() {
               }
         }
         transition={{
-          duration: 1.7,
+          duration: 1.5,
           times: [0, 0.3, 0.6, 1],
           ease: [
             [0.16, 1, 0.3, 1],
@@ -484,8 +496,8 @@ export default function Hero() {
       >
         <div className="flex justify-center items-center gap-3 sm:gap-4 lg:gap-5 w-full max-w-[1580px] px-2 sm:px-4 h-full pointer-events-none">
           {columnsData.map((col, idx) => {
-          // Curtain ring staging: inner columns part first, outer wings follow by 140ms
-          const splitDelay = idx === 1 || idx === 2 ? 0 : 0.14
+          // Curtain ring staging: inner columns part first, outer wings follow by 120ms
+          const splitDelay = idx === 1 || idx === 2 ? 0 : 0.12
           return (
           <motion.div
             key={col.colIdx}
@@ -506,10 +518,10 @@ export default function Hero() {
                     }
               }
               transition={{
-                duration: 2,
-                times: [0, 0.16, 0.8, 1],
+                duration: 1.9,
+                times: [0, 0.14, 0.82, 1],
                 ease: ['linear', [0.65, 0, 0.35, 1], 'linear'],
-                delay: 0.75 + splitDelay,
+                delay: 0.6 + splitDelay,
               }}
               className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
             >
@@ -527,10 +539,10 @@ export default function Hero() {
                     }
               }
               transition={{
-                duration: 2,
-                times: [0, 0.16, 0.8, 1],
+                duration: 1.9,
+                times: [0, 0.14, 0.82, 1],
                 ease: ['linear', [0.65, 0, 0.35, 1], 'linear'],
-                delay: 0.75 + splitDelay,
+                delay: 0.6 + splitDelay,
               }}
               className="w-full flex flex-col gap-3 sm:gap-4 lg:gap-5 pointer-events-none"
             >
