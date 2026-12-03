@@ -5,12 +5,16 @@ import { staff, staffTeams } from '../data/staff'
 // Pola TeamFilterGrid (Framer) disesuaikan dengan token brand:
 // chip filter + jumlah, grid foto square, tombol + membuka panel bio via flip 3D.
 // Bio owner belum ada — panel diisi division + role (lihat src/data/staff.js).
-const pad = (n) => String(n).padStart(2, '0')
+// Foto sumber beda background/lighting, jadi semua di-grayscale + warm wash supaya
+// terbaca sebagai satu contact sheet; warna asli kembali saat hover.
+// Grid panjang dipangkas progressif: 12 kartu tampil dulu, sisanya via Show more.
+const PAGE = 12
 
 export default function Staff({ team, showHeading = true }) {
   const reduce = useReducedMotion()
   const [filter, setFilter] = useState(team ?? '__all')
   const [openKey, setOpenKey] = useState(null)
+  const [visible, setVisible] = useState(PAGE)
 
   const toggleBtn = useRef(null)
   const openKeyRef = useRef(null)
@@ -34,6 +38,9 @@ export default function Staff({ team, showHeading = true }) {
     ? staff.filter((s) => s.team === team)
     : staff.filter((s) => filter === '__all' || s.team === filter)
 
+  const shown = list.slice(0, visible)
+  const remaining = list.length - shown.length
+
   const counts = team
     ? null
     : [
@@ -51,7 +58,10 @@ export default function Staff({ team, showHeading = true }) {
   }
 
   return (
-    <section className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20" id="staff">
+    <section
+      className="max-w-[1440px] mx-auto px-5 md:px-20 py-14 md:py-20 scroll-mt-24"
+      id="staff"
+    >
       {showHeading && (
         <>
           <div className="flex items-center gap-3.5 mb-4">
@@ -65,8 +75,8 @@ export default function Staff({ team, showHeading = true }) {
           </div>
           <p className="text-[#b5ada4] text-sm md:text-base mb-8 max-w-[520px]">
             {team
-              ? 'Bali Rudiment Music Course & Performing Arts Team.'
-              : `Bali Rudiment Music Course & Performing Arts Team — ${staff.length} people across leadership, operations, and our instrument faculties.`}
+              ? 'Directors and division heads who lead the faculty across drums, guitar, piano, vocals, bass and production.'
+              : `${staff.length} people across leadership, operations and every instrument faculty — the team behind each lesson and each stage.`}
           </p>
         </>
       )}
@@ -81,6 +91,7 @@ export default function Staff({ team, showHeading = true }) {
                 type="button"
                 onClick={() => {
                   setFilter(c.value)
+                  setVisible(PAGE)
                   setOpenKey(null)
                 }}
                 aria-pressed={active}
@@ -98,11 +109,16 @@ export default function Staff({ team, showHeading = true }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-        {list.map((m, i) => {
+      <div
+        id="staff-grid"
+        className={`grid gap-x-5 gap-y-7 ${
+          team ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
+        }`}
+      >
+        {shown.map((m, i) => {
           const open = openKey === i
           return (
-            <article key={m.name} className="flex flex-col gap-3.5 min-w-0">
+            <article key={m.name} className="group flex flex-col gap-3.5 min-w-0">
               <div className="relative" style={{ perspective: 1200 }}>
                 <motion.div
                   initial={false}
@@ -115,15 +131,25 @@ export default function Staff({ team, showHeading = true }) {
                   className="relative aspect-square"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  {/* front — photo */}
-                  <div className="absolute inset-0 rounded-2xl overflow-hidden bg-[#242321] backface-hidden">
+                  {/* front — photo, graded to one contact-sheet tone; colour returns on hover */}
+                  <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#1b1a18] backface-hidden">
                     <img
                       src={m.photo}
                       alt={m.name}
                       loading="lazy"
                       decoding="async"
                       draggable={false}
-                      className="absolute inset-0 w-full h-full object-cover select-none"
+                      className="absolute inset-0 h-full w-full select-none object-cover grayscale contrast-[1.04] brightness-[0.94] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:brightness-100 motion-reduce:transform-none motion-reduce:transition-none"
+                    />
+                    {/* warm wash: unifies mismatched studio backgrounds into one palette */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[#c47f4d]/12 transition-opacity duration-700 group-hover:opacity-0 motion-reduce:transition-none"
+                    />
+                    {/* vignette: pulls every source frame into the dark page */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_38%,rgba(17,17,17,0.45)_100%)]"
                     />
                   </div>
                   {/* back — panel bio */}
@@ -143,7 +169,7 @@ export default function Staff({ team, showHeading = true }) {
                   onClick={(e) => toggle(i, e.currentTarget)}
                   aria-expanded={open}
                   aria-label={`${open ? 'Close' : 'Open'} bio for ${m.name}`}
-                  className={`absolute top-3 right-3 z-10 w-9 h-9 rounded-full grid place-items-center bg-[#242321] text-[#f4f0ea] border border-white/10 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] ${
+                  className={`absolute top-3 right-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-[#111]/55 text-[#f4f0ea] backdrop-blur-sm transition-transform duration-300 after:absolute after:-inset-1 after:rounded-full after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] ${
                     open ? 'rotate-45' : ''
                   }`}
                 >
@@ -158,21 +184,30 @@ export default function Staff({ team, showHeading = true }) {
                 </button>
               </div>
 
-              <div className="flex items-start justify-between gap-3 px-1">
-                <div className="flex flex-col min-w-0">
-                  <span className="text-[15px] leading-tight text-[#f4f0ea] truncate">
-                    {m.name}
-                  </span>
-                  <span className="text-[13px] text-[#b5ada4] truncate">{m.role}</span>
-                </div>
-                <span className="text-[13px] text-[#8e877e] tabular-nums shrink-0">
-                  {pad(i + 1)}
+              <div className="flex flex-col gap-0.5 px-1">
+                <span className="text-[15px] leading-snug text-[#f4f0ea]">{m.name}</span>
+                <span className="line-clamp-2 text-[13px] leading-snug text-[#b5ada4]">
+                  {m.role}
                 </span>
               </div>
             </article>
           )
         })}
       </div>
+
+      {remaining > 0 && (
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisible((v) => v + PAGE)}
+            aria-controls="staff-grid"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-7 text-[12px] font-bold tracking-[0.12em] text-[#f4f0ea] transition-colors hover:border-[#c47f4d]/60 hover:bg-[#c47f4d]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d]"
+          >
+            SHOW MORE
+            <span className="tabular-nums text-[#8e877e]">+{remaining}</span>
+          </button>
+        </div>
+      )}
     </section>
   )
 }
