@@ -45,6 +45,42 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMegaOpen, setIsMegaOpen] = useState(false)
   const megaTimer = useRef(null)
+  const drawerRef = useRef(null)
+  const hamburgerRef = useRef(null)
+
+  // Focus trap + scroll lock saat drawer mobile terbuka; fokus kembali ke tombol hamburger saat ditutup.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const hamburger = hamburgerRef.current
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const drawer = drawerRef.current
+    const focusables = drawer
+      ? [...drawer.querySelectorAll('a[href], button:not([disabled])')]
+      : []
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    first?.focus()
+    const onKey = (e) => {
+      if (e.key !== 'Tab' || !drawer) return
+      if (!drawer.contains(document.activeElement)) {
+        e.preventDefault()
+        first?.focus()
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+      hamburger?.focus()
+    }
+  }, [isMobileMenuOpen])
 
   // Bridge: menu tetap muncul selama perpindahan mouse dari nav ke panel mega
   const openMega = () => {
@@ -91,7 +127,9 @@ export default function Header() {
 
   const linkClass = ({ isActive }) =>
     `relative py-2 hover:text-[#c47f4d] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-sm ${
-      isActive ? 'text-[#c47f4d]' : 'text-[#f4f0ea]'
+      isActive
+        ? 'text-[#c47f4d] [&>span:last-child]:w-full'
+        : 'text-[#f4f0ea]'
     }`
 
   return (
@@ -166,6 +204,7 @@ export default function Header() {
 
           {/* Mobile Hamburger Button */}
           <button
+            ref={hamburgerRef}
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden flex items-center justify-center w-11 h-11 text-[#f4f0ea] hover:text-[#c47f4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47f4d] rounded-lg bg-white/[0.05]"
@@ -232,6 +271,7 @@ export default function Header() {
       {/* Mobile Drawer Navigation */}
       {isVisible && isMobileMenuOpen && (
         <div
+          ref={drawerRef}
           className="fixed inset-0 top-[80px] z-40 bg-[#111]/98 backdrop-blur-xl md:hidden flex flex-col justify-between p-6 border-b border-white/10"
           role="dialog"
           aria-modal="true"

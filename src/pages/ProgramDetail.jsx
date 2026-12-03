@@ -22,13 +22,13 @@ export default function ProgramDetail() {
           {/* Body copy — dari owner */}
           <div className="lg:col-span-7">
             <div className="space-y-5 text-[16px] leading-relaxed text-[#b5ada4] max-w-[680px]">
-              {program.body.map((p) => (
+              {program.body.map((p, i) => (
                 <motion.p
                   key={p.slice(0, 24)}
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                  transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+                  transition={{ type: 'spring', stiffness: 90, damping: 18, delay: i * 0.05 }}
                 >
                   {p}
                 </motion.p>

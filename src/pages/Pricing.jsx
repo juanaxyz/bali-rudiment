@@ -72,7 +72,7 @@ export default function PricingPage() {
           {packages.map((p, i) => (
             <motion.div
               key={p.cat}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 32 }}
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '0px 0px -10% 0px' }}
               transition={{ type: 'spring', stiffness: 85, damping: 18, delay: i * 0.06 }}

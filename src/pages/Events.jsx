@@ -51,8 +51,8 @@ function EventCard({ e, i }) {
   const shouldReduceMotion = useReducedMotion()
   return (
     <motion.article
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, x: -28 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ type: 'spring', stiffness: 85, damping: 18, delay: i * 0.08 }}
       whileHover={shouldReduceMotion ? undefined : { y: -4 }}
