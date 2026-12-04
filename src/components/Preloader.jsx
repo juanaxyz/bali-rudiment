@@ -1,5 +1,6 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { heroImageUrls } from '../data/heroCards'
 
 // Port Square Loader (framer.com/m/Boxloader-NuIV4u) — 3-box morphing loader
 // pakai CSS keyframes murni (bukan framer-motion). Diturunkan dari 2 nilai:
@@ -67,21 +68,28 @@ function SquareLoader({ unit = 40, border = 12, color = '#c47f4d', cornerRadius 
 const EXIT_AFTER = 1350
 const MAX_WAIT = 6000
 
-export default function Preloader() {
+export default function Preloader({ onReady }) {
   const reduce = useReducedMotion()
   const [done, setDone] = useState(false)
+  const firedRef = useRef(false)
 
   useEffect(() => {
     if (reduce) {
-      const t = setTimeout(() => setDone(true), 200)
+      const t = setTimeout(() => {
+        setDone(true)
+        onReady?.()
+      }, 200)
       return () => clearTimeout(t)
     }
     let cancelled = false
     const finish = () => {
-      if (!cancelled) {
-        window.__preloaderExitedAt = performance.now()
-        setDone(true)
-      }
+      if (cancelled || firedRef.current) return
+      firedRef.current = true
+      // onReady di sini (fade mulai) supaya Hero mount bersamaan dengan exit —
+      // entrance 2.6s diputar utuh setelah overlay hilang (0.4s fade).
+      window.__preloaderExitedAt = performance.now()
+      setDone(true)
+      onReady?.()
     }
     // Minimal display time — biar morph loader terbaca, bukan kedip.
     const min = new Promise((r) => setTimeout(r, EXIT_AFTER))
@@ -97,7 +105,7 @@ export default function Preloader() {
     return () => {
       cancelled = true
     }
-  }, [reduce])
+  }, [reduce, onReady])
 
   return (
     <AnimatePresence>
@@ -112,6 +120,9 @@ export default function Preloader() {
           role="status"
           aria-label="Loading site"
         >
+          {heroImageUrls.map((src) => (
+            <link key={src} rel="preload" as="image" href={src} />
+          ))}
           <SquareLoader />
         </motion.div>
       )}
