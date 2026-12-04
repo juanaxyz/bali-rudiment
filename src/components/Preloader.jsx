@@ -60,19 +60,43 @@ function SquareLoader({ unit = 40, border = 12, color = '#c47f4d', cornerRadius 
   )
 }
 
-// Preloader situs: overlay ~1.35s, lalu fade 0.4s. Hero entrance tetap jalan di
-// belakang; fade exit (1.35–1.75s) bertemu curtain glide (0.87–2.28s) jadi
-// transisi terbaca sebagai pintu yang terbuka. Reduced-motion: static frame,
-// exit tanpa animasi.
+// Preloader situs: tampil selama asset kritis (hero images, fonts, bundle)
+// dimuat di belakang, minimal EXIT_AFTER, maksimum MAX_WAIT. Hero entrance
+// tetap jalan di balik overlay — fade exit bertemu curtain glide hero sebagai
+// pintu terbuka. Reduced-motion: frame statis, exit segera tanpa animasi.
 const EXIT_AFTER = 1350
+const MAX_WAIT = 6000
 
 export default function Preloader() {
   const reduce = useReducedMotion()
   const [done, setDone] = useState(false)
 
   useEffect(() => {
-    const t = setTimeout(() => setDone(true), reduce ? 200 : EXIT_AFTER)
-    return () => clearTimeout(t)
+    if (reduce) {
+      const t = setTimeout(() => setDone(true), 200)
+      return () => clearTimeout(t)
+    }
+    let cancelled = false
+    const finish = () => {
+      if (!cancelled) {
+        window.__preloaderExitedAt = performance.now()
+        setDone(true)
+      }
+    }
+    // Minimal display time — biar morph loader terbaca, bukan kedip.
+    const min = new Promise((r) => setTimeout(r, EXIT_AFTER))
+    // window load: bundle CSS/JS, font, dan semua <img> yang browser ambil
+    // (hero eager images). Image lazy di bawah viewport tidak menahan load.
+    const assets = new Promise((resolve) => {
+      if (document.readyState === 'complete') resolve()
+      else window.addEventListener('load', resolve, { once: true })
+    })
+    // Cap: remote Unsplash yang nge-hang tidak boleh mengunci layar.
+    const cap = new Promise((r) => setTimeout(r, MAX_WAIT))
+    Promise.race([Promise.all([min, assets]), cap]).then(finish)
+    return () => {
+      cancelled = true
+    }
   }, [reduce])
 
   return (
@@ -80,10 +104,11 @@ export default function Preloader() {
       {!done && (
         <motion.div
           key="preloader"
-          initial={reduce ? { opacity: 1 } : { opacity: 1 }}
+          initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={reduce ? { duration: 0 } : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[100] grid place-items-center bg-[#111] pointer-events-none"
+          className="fixed inset-0 z-[100] grid place-items-center pointer-events-none"
+          style={{ backgroundColor: '#111111' }}
           role="status"
           aria-label="Loading site"
         >
