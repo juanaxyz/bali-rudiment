@@ -191,14 +191,8 @@ export default function Hero() {
   const [canHover, setCanHover] = useState(false)
   const [isInteractive, setIsInteractive] = useState(false)
 
-  // 1. Mouse Spotlight tracking
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const springConfig = { damping: 26, stiffness: 150, mass: 0.8 }
-  const spotlightX = useSpring(mouseX, springConfig)
-  const spotlightY = useSpring(mouseY, springConfig)
-
   // Normalized offset [-1 to 1] for subtle mouse parallax
+  const springConfig = { damping: 26, stiffness: 150, mass: 0.8 }
   const normX = useMotionValue(0)
   const normY = useMotionValue(0)
   const smoothNormX = useSpring(normX, springConfig)
@@ -264,9 +258,6 @@ export default function Hero() {
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top
 
-    mouseX.set(x)
-    mouseY.set(y)
-
     normX.set((x / rect.width) * 2 - 1)
     normY.set((y / rect.height) * 2 - 1)
   }
@@ -297,28 +288,6 @@ export default function Hero() {
       className="relative w-full h-svh min-h-svh bg-[#111] overflow-hidden flex items-center justify-center select-none"
       aria-label="Bali Rudiment Hero Section"
     >
-      {/* Cursor Spotlight */}
-      {canHover && isInteractive && !shouldReduceMotion && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.1 }}
-          className="absolute pointer-events-none z-[1] rounded-full mix-blend-screen"
-          style={{
-            width: 380,
-            height: 380,
-            left: spotlightX,
-            top: spotlightY,
-            x: '-50%',
-            y: '-50%',
-            background:
-              'radial-gradient(circle, rgba(196, 127, 77, 0.18) 0%, rgba(196, 127, 77, 0.08) 45%, rgba(196, 127, 77, 0) 70%)',
-            filter: 'blur(35px)',
-          }}
-          aria-hidden="true"
-        />
-      )}
-
       {/* Radial scrim sits below the text so the headline stays legible on the dark
           center, but above the page background. The collage (z-10) covers both. */}
       <div
